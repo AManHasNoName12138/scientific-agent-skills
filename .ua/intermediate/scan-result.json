@@ -6677,7 +6677,7 @@
     }
   ],
   "totalFiles": 1109,
-  "filteredByIgnore": 1468,
+  "filteredByIgnore": 1469,
   "estimatedComplexity": "very-large",
   "importMap": {
     ".github/ISSUE_TEMPLATE/bug_report.yml": [],
@@ -8056,5 +8056,6 @@
     "tests/uncertainty-and-units/test_scripts.py": [],
     "tests/vaex/test_recipes.py": [],
     "tests/zarr-python/test_examples.py": []
-  }
+  },
+  "contentDigest": "4f89e94fa5c992e0044c3aff44a7b42e646499f4ca9b8055dff445a358aa3f42"
 }
