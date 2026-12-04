@@ -1,0 +1,4781 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04T04:36:21Z",
+  "files": {
+    ".github/ISSUE_TEMPLATE/bug_report.yml": {
+      "overview": "收集技能或仓库工具的故障表现、运行环境和复现信息，并将保密事项引向私下报告渠道。",
+      "sections": []
+    },
+    ".github/ISSUE_TEMPLATE/config.yml": {
+      "overview": "配置 GitHub 问题选择页，提供贡献指南、公开规范和私下安全报告的入口。",
+      "sections": []
+    },
+    ".github/ISSUE_TEMPLATE/new_skill_request.yml": {
+      "overview": "引导提议者说明待增加的科学工具或研究需求，并核对已有技能的覆盖范围。",
+      "sections": []
+    },
+    ".github/ISSUE_TEMPLATE/skill_improvement.yml": {
+      "overview": "记录已有技能的目录名、当前说明与改进建议，并允许附上支持改动的资料。",
+      "sections": []
+    },
+    ".github/PULL_REQUEST_TEMPLATE.md": {
+      "overview": "要求贡献者概括改动、提交验证证据，并逐项核对技能结构、版本和测试位置。",
+      "sections": []
+    },
+    ".github/workflows/pr-skill-scan.yml": {
+      "overview": "在适用的拉取请求中识别变动的技能目录并发布扫描摘要，对受限来源单独说明执行情况。",
+      "sections": []
+    },
+    ".github/workflows/release.yml": {
+      "overview": "读取项目版本，检查对应 Git 标签，再用提交记录编写 GitHub 发布说明。",
+      "sections": []
+    },
+    ".github/workflows/security-scan.yml": {
+      "overview": "每周或经手动触发运行集合扫描，上传报告，并在报告内容发生变化时提交更新。",
+      "sections": []
+    },
+    ".github/workflows/skill-spec-validation.yml": {
+      "overview": "逐项验证技能的 Agent Skills 格式，并检查仓库对元数据版本、字段类型和 YAML 写法的约束。",
+      "sections": []
+    },
+    ".github/workflows/skill-tests.yml": {
+      "overview": "持续集成先检验技能包的共用结构，再选择适合标准环境执行的技能测试，两个作业通过显式依赖衔接。",
+      "sections": [
+        {
+          "title": "确定触发范围",
+          "lineRange": [
+            3,
+            29
+          ],
+          "explanation": "工作流响应相关路径的拉取请求、主分支推送和手动触发。并发组按引用划分，同一引用上较早的运行可以被取消。",
+          "tourOrder": 8
+        },
+        {
+          "title": "执行全仓测试",
+          "lineRange": [
+            31,
+            60
+          ],
+          "explanation": "第一个作业使用 Python 3.13 安装项目依赖并运行 tests/_meta，校验技能结构、测试覆盖、清单格式和版本同步。",
+          "tourOrder": 8
+        },
+        {
+          "title": "从清单推导可运行的套件",
+          "lineRange": [
+            79,
+            110
+          ],
+          "explanation": "第二个作业读取测试依赖清单，选择额外包为空、未指定独立解释器且已有目录的套件，再交给运行器逐个隔离执行。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "AGENTS.md": {
+      "overview": "维护者通过这份指南把单个技能放入统一的包结构，并以全仓规则验证每项技能可以被宿主发现和单独测试。",
+      "sections": [
+        {
+          "title": "识别交付目录",
+          "lineRange": [
+            26,
+            57
+          ],
+          "explanation": "根清单描述整个集合。每个技能以 SKILL.md 为入口，参考资料、脚本和模板可随技能交付，测试与说明图分别放在仓库级目录中。",
+          "tourOrder": 7
+        },
+        {
+          "title": "检查技能元数据",
+          "lineRange": [
+            113,
+            125
+          ],
+          "explanation": "这一段列出六个允许的顶层字段。名称须与目录一致，描述承载选择技能所需的信息，仓库还要求在 metadata 中声明版本。",
+          "tourOrder": 7
+        },
+        {
+          "title": "核对全仓约定",
+          "lineRange": [
+            247,
+            262
+          ],
+          "explanation": "仓库检查以本地模式验证插件清单，核对版本一致性，并要求带脚本的技能够找到对应的测试套件和依赖声明。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "CITATION.cff": {
+      "overview": "用 Citation File Format 提供软件引用信息和首选论文，并建议记录所用版本标签或提交。",
+      "sections": []
+    },
+    "CODE_OF_CONDUCT.md": {
+      "overview": "依据 Contributor Covenant 说明社区行为准则、举报渠道和处理违规事件的方式。",
+      "sections": []
+    },
+    "CONTRIBUTING.md": {
+      "overview": "指导贡献者创建或更新技能，说明前置元数据、版本管理、依赖声明、测试和提交审查的要求。",
+      "sections": []
+    },
+    "LICENSE.md": {
+      "overview": "列出本集合采用的 MIT 许可条款、版权声明保留条件和担保范围。",
+      "sections": []
+    },
+    "README.md": {
+      "overview": "从项目定位、宿主安装和目录分类入手，读者可以决定加载整个插件集合，或只查找与手头任务相关的技能。",
+      "sections": [
+        {
+          "title": "选择阅读入口",
+          "lineRange": [
+            26,
+            33
+          ],
+          "explanation": "项目采用开放的技能格式。首页提供图解指南和完整技术目录两个入口，读者可以按需要查看应用场景或技术说明。",
+          "tourOrder": 1
+        },
+        {
+          "title": "理解宿主如何发现技能",
+          "lineRange": [
+            220,
+            239
+          ],
+          "explanation": "兼容 Agent Plugins 的宿主从根清单识别集合，再检查 skills 目录下包含 SKILL.md 的子目录。Cursor 和 Codex 分别说明了安装方式。",
+          "tourOrder": 1
+        },
+        {
+          "title": "读懂分类与版本",
+          "lineRange": [
+            491,
+            501
+          ],
+          "explanation": "一个技能可能出现在多个领域。目录中的版本是各技能记录的基线，具体依赖和验证范围列在技能自己的说明里。",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "SECURITY.md": {
+      "overview": "说明受支持的版本、私下报告的范围和渠道，并链接自动扫描报告及维护者的复核记录。",
+      "sections": []
+    },
+    "docs/open-source-sponsors.md": {
+      "overview": "按学科整理本集合依赖的开源项目及其支持渠道，方便读者找到来自上游的工具。",
+      "sections": []
+    },
+    "docs/security-report.md": {
+      "overview": "按技能汇总自动扫描的结果，标注本轮重扫与沿用历史记录的数量，并指向机器可读报告。",
+      "sections": []
+    },
+    "docs/security-triage.md": {
+      "overview": "保存维护者对特定日期扫描结果的复核结论、已处理事项和扫描器的已知局限。",
+      "sections": []
+    },
+    "docs/skill-guides/13c-metabolic-flux.md": {
+      "overview": "说明如何结合残差与通量剖面解读拟合结果，识别数据仍无法约束的通量。",
+      "sections": []
+    },
+    "docs/skill-guides/README.md": {
+      "overview": "按研究领域索引面向研究者的图解指南，方便查找各技能需要的材料、生成的结果和适用情形。",
+      "sections": []
+    },
+    "docs/skill-guides/aeon.md": {
+      "overview": "用重叠时间窗和同一受试者的重复记录说明数据泄漏如何抬高评估分数。",
+      "sections": []
+    },
+    "docs/skill-guides/alphagenome.md": {
+      "overview": "解释原始效应大小、分位排名与特征归因各自回答的问题，以及这些预测在临床解释中的局限。",
+      "sections": []
+    },
+    "docs/skill-guides/analytical-method-validation.md": {
+      "overview": "解释为何应在查看数据前确定验收标准，以及质量审核如何判断方法是否适用。",
+      "sections": []
+    },
+    "docs/skill-guides/anndata.md": {
+      "overview": "说明合并数据后如何检查特征集合、缺失值和标签对齐，并提示延迟读取的内存限制。",
+      "sections": []
+    },
+    "docs/skill-guides/arbor.md": {
+      "overview": "说明如何从候选版本、试验记录和最终比较中追溯选择理由，以及状态管理器的职责范围。",
+      "sections": []
+    },
+    "docs/skill-guides/arboreto.md": {
+      "overview": "说明如何通过运行记录、目标覆盖率和多次分析的入选频率判断候选关联的稳定性。",
+      "sections": []
+    },
+    "docs/skill-guides/astropy.md": {
+      "overview": "这份指南从天文学家的问题出发，帮助读者判断 Astropy 适合处理哪些资料。星表匹配的例子把输入信息和结果解释联系起来。",
+      "sections": [
+        {
+          "title": "辨认观测条件",
+          "lineRange": [
+            13,
+            29
+          ],
+          "explanation": "两份星表可以使用不同坐标系、历元和单位，图像还需要 FITS 头中的坐标定义。这里先列出要带入分析的观测信息，再说明在哪些转换中会用到它们。",
+          "tourOrder": 2
+        },
+        {
+          "title": "解释匹配结果",
+          "lineRange": [
+            31,
+            49
+          ],
+          "explanation": "输出既可能是匹配表，也可能是带单位的物理量或图像坐标。读例子时留意匹配半径和源运动的假设，拥挤星场中的最近邻仍需额外证据才能认定为同一目标。",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "docs/skill-guides/autoskill.md": {
+      "overview": "交代哪些信息在本机处理、哪些摘要会传给模型，帮助读者判断是否采用生成的草稿。",
+      "sections": []
+    },
+    "docs/skill-guides/bgpt-paper-search.md": {
+      "overview": "说明如何把提取的证据回查到原文，并在综述中交代检索范围与覆盖限制。",
+      "sections": []
+    },
+    "docs/skill-guides/bids.md": {
+      "overview": "用受试者标签、事件时间和相位编码方向说明格式验证通过后仍需核对的实验信息。",
+      "sections": []
+    },
+    "docs/skill-guides/biopython.md": {
+      "overview": "说明序列相似性、记录注释和结构中的缺失部分分别会给生物学解释带来哪些限制。",
+      "sections": []
+    },
+    "docs/skill-guides/bioservices.md": {
+      "overview": "解释一对多映射、缺失记录和数据库证据类型如何影响跨库结果的解释。",
+      "sections": []
+    },
+    "docs/skill-guides/bulk-rnaseq.md": {
+      "overview": "说明生物学重复与技术分道的区别，以及为何不同类型的定量值需要匹配相应的统计模型。",
+      "sections": []
+    },
+    "docs/skill-guides/cantera.md": {
+      "overview": "比较不同点火延迟定义的含义，说明数值收敛与所用反应机理的实验验证各需哪些证据。",
+      "sections": []
+    },
+    "docs/skill-guides/cellprofiler.md": {
+      "overview": "说明如何借助人工标注和叠加图检查分割质量，以及孔内细胞与独立生物学重复的区别。",
+      "sections": []
+    },
+    "docs/skill-guides/cellxgene-census.md": {
+      "overview": "说明如何辨别未测基因与零表达，追溯来源数据集，并考虑供者及测定方法的差异。",
+      "sections": []
+    },
+    "docs/skill-guides/cirq.md": {
+      "overview": "说明采样波动、校准漂移与编译差异如何影响模拟结果和设备测量的比较。",
+      "sections": []
+    },
+    "docs/skill-guides/citation-management.md": {
+      "overview": "说明卷页缺失可能对应不同出版状态，并区分书目信息核对与论断的原文核实。",
+      "sections": []
+    },
+    "docs/skill-guides/clinical-decision-support.md": {
+      "overview": "说明样本选择和患病率怎样影响预测值与校准表现，并交代证据确定性需要人工评定的原因。",
+      "sections": []
+    },
+    "docs/skill-guides/clinical-reports.md": {
+      "overview": "说明审阅人员如何依据事实清单回查报告中的陈述，以及哈希值能证明的完整性范围。",
+      "sections": []
+    },
+    "docs/skill-guides/cobrapy.md": {
+      "overview": "说明通量可变性分析中各反应单独达到的极值可能无法同时出现，并区分模型预测和实测通量。",
+      "sections": []
+    },
+    "docs/skill-guides/consciousness-council.md": {
+      "overview": "说明如何将建议追溯到已有证据，以及为何多个模拟观点的共识不能独立验证科学判断。",
+      "sections": []
+    },
+    "docs/skill-guides/dask.md": {
+      "overview": "说明如何从任务和内存诊断判断分区是否合适，并避免把过大的最终结果集中到客户端。",
+      "sections": []
+    },
+    "docs/skill-guides/database-lookup.md": {
+      "overview": "说明如何判断空结果究竟源于标识符不匹配还是缺少记录，以及完整性结论适用的查询范围。",
+      "sections": []
+    },
+    "docs/skill-guides/datalad.md": {
+      "overview": "说明已克隆的数据集为何可能只含文件指针，以及复现结果还需要哪些实际数据和运行环境。",
+      "sections": []
+    },
+    "docs/skill-guides/datamol.md": {
+      "overview": "以盐形式和立体化学为例说明标准化如何改变比较对象，并交代结构相似度所能支持的推断。",
+      "sections": []
+    },
+    "docs/skill-guides/deepchem.md": {
+      "overview": "说明相近化合物、重复测定和缺失标签如何影响基准分数及模型的泛化判断。",
+      "sections": []
+    },
+    "docs/skill-guides/deepspot-m.md": {
+      "overview": "说明染色、成像和患者差异如何影响预测，并区分模型给出的表达值与直接测量值。",
+      "sections": []
+    },
+    "docs/skill-guides/deeptools.md": {
+      "overview": "说明归一化方法和区域选择会怎样改变平均曲线，以及从图中判断差异的证据边界。",
+      "sections": []
+    },
+    "docs/skill-guides/depmap.md": {
+      "overview": "说明如何解读连续的 Chronos 效应分数，并考虑组织来源等混杂因素对生物标志物关联的影响。",
+      "sections": []
+    },
+    "docs/skill-guides/dhdna-profiler.md": {
+      "overview": "说明体裁、编辑和合作写作如何影响观察结果，以及有序评分仅适用于所选文本样本的原因。",
+      "sections": []
+    },
+    "docs/skill-guides/diffdock.md": {
+      "overview": "说明构象置信分数的解释范围，以及为何比较不同分子的结合亲和力需要另外的证据。",
+      "sections": []
+    },
+    "docs/skill-guides/dnanexus-integration.md": {
+      "overview": "区分平台中的文件、作业和工作流分析对象，说明重试及数据移动对资源费用的影响。",
+      "sections": []
+    },
+    "docs/skill-guides/etetoolkit.md": {
+      "overview": "说明共有叶节点、拓扑约定与分类参考会怎样改变比较结果，并建议保留原树和变换记录。",
+      "sections": []
+    },
+    "docs/skill-guides/exa-search.md": {
+      "overview": "说明如何复核抽取文本的时效和完整性，并在研究摘要中交代检索覆盖的范围。",
+      "sections": []
+    },
+    "docs/skill-guides/experimental-design.md": {
+      "overview": "说明随机化和区组各自解决的问题，以及部分因子设计用哪些可估计效应换取更少的试验次数。",
+      "sections": []
+    },
+    "docs/skill-guides/exploratory-data-analysis.md": {
+      "overview": "说明怎样在报告中区分仅查看元数据与实际检查数值的范围，以及如何审阅异常标记。",
+      "sections": []
+    },
+    "docs/skill-guides/fictiv.md": {
+      "overview": "说明如何核对图纸与在线配置的一致性，并区分可制造性反馈和零件的功能验证。",
+      "sections": []
+    },
+    "docs/skill-guides/flowio.md": {
+      "overview": "说明如何核对通道、数据类型和回读结果，尤其注意重写文件时的精度与元数据变化。",
+      "sections": []
+    },
+    "docs/skill-guides/flowkit.md": {
+      "overview": "说明如何区分总样本占比与相对父门占比，以及父门为空时子群百分比为何无定义。",
+      "sections": []
+    },
+    "docs/skill-guides/fluidsim.md": {
+      "overview": "以周期流动为例，说明怎样分别改变网格和时间步长，判断观测量是否收敛。",
+      "sections": []
+    },
+    "docs/skill-guides/folklore-variant-evidence.md": {
+      "overview": "说明如何区分标识符歧义、查无记录和服务中断，以及如何记录不同来源对同一变异的分歧。",
+      "sections": []
+    },
+    "docs/skill-guides/generate-image.md": {
+      "overview": "以演示文稿的概念插图为例，说明如何核对模型的尺寸和透明度支持，并复核画面中的科学细节。",
+      "sections": []
+    },
+    "docs/skill-guides/geniml.md": {
+      "overview": "说明参考区间集的排列、训练数据与聚合方法如何影响嵌入，以及相似度的解释范围。",
+      "sections": []
+    },
+    "docs/skill-guides/genomic-coordinates.md": {
+      "overview": "通过区间与插入缺失记录的例子解释起点、端点和锚定碱基的差异，以及跨参考组装映射的条件。",
+      "sections": []
+    },
+    "docs/skill-guides/genomic-intelligence.md": {
+      "overview": "说明如何记录参考组装、链方向与模型适用物种，并解释预测表达值与实测表达量的区别。",
+      "sections": []
+    },
+    "docs/skill-guides/geomaster.md": {
+      "overview": "以两期植被指数为例，说明如何识别像元错位、云遮挡和采样差异引起的表观变化。",
+      "sections": []
+    },
+    "docs/skill-guides/geopandas.md": {
+      "overview": "以采样点和管理区为例，说明投影单位、边界点和重叠多边形如何影响连接后的记录数。",
+      "sections": []
+    },
+    "docs/skill-guides/get-available-resources.md": {
+      "overview": "用图像处理作业说明如何结合单个任务的内存需求、临时文件大小与未知配额估算工作进程数。",
+      "sections": []
+    },
+    "docs/skill-guides/gget.md": {
+      "overview": "以人类基因为例，说明如何保留来源版本、区分同名标识符，并检查分页和筛选给结果带来的限制。",
+      "sections": []
+    },
+    "docs/skill-guides/gtars.md": {
+      "overview": "借助重复样本的峰区间，说明整段合并区被多少个集合触及与每个碱基获得多少支持是两种计数。",
+      "sections": []
+    },
+    "docs/skill-guides/histolab.md": {
+      "overview": "说明如何检查物理分辨率与掩膜，评估随机取样遗漏稀有结构的可能，并解释染色评分的含义。",
+      "sections": []
+    },
+    "docs/skill-guides/hugging-science.md": {
+      "overview": "说明如何回到模型卡、数据卡和方法文献，核对许可、硬件、评测划分与可复现的资源版本。",
+      "sections": []
+    },
+    "docs/skill-guides/hypogenic.md": {
+      "overview": "通过训练、验证与测试划分说明怎样发现重复文本和标签泄漏，并界定预测表现可以支持的解释。",
+      "sections": []
+    },
+    "docs/skill-guides/hypothesis-generation.md": {
+      "overview": "以植物生长差异为例，说明如何写出可区分的观测结果，并将研究设计所支持的关联与因果主张分开。",
+      "sections": []
+    },
+    "docs/skill-guides/imaging-data-commons.md": {
+      "overview": "以胸部 CT 队列为例，说明如何审查扫描参数、重复检查和患者分组对队列可比性的影响。",
+      "sections": []
+    },
+    "docs/skill-guides/infographics.md": {
+      "overview": "说明如何按原始证据逐一核对图中的数字、标签和关系，以及如何记录草图的评审状态。",
+      "sections": []
+    },
+    "docs/skill-guides/iso-standards-readiness.md": {
+      "overview": "以检测实验室为例，区分工作程序与实施记录，并说明如何将缺失证据和未评估事项交给指定人员复核。",
+      "sections": []
+    },
+    "docs/skill-guides/lab-hardware-cad.md": {
+      "overview": "用比色皿支架说明怎样分别核对标称尺寸、实体几何和实际装配所需的配合间隙。",
+      "sections": []
+    },
+    "docs/skill-guides/labarchive-integration.md": {
+      "overview": "以记录本导出为例，说明两个接口各自的授权范围，以及如何核对条目和附件是否完整。",
+      "sections": []
+    },
+    "docs/skill-guides/lamindb.md": {
+      "overview": "以单细胞数据集为例，说明怎样核对供体、组织等必填字段，保留版本关系并复核注释内容。",
+      "sections": []
+    },
+    "docs/skill-guides/latchbio-integration.md": {
+      "overview": "通过已有的 RNA 测序质控流程，说明怎样核对样本表、任务日志和预期产物，供协作者重复运行。",
+      "sections": []
+    },
+    "docs/skill-guides/latex-posters.md": {
+      "overview": "以 A0 横版海报说明怎样在最终尺寸核对字号、图像清晰度和模块重叠，并检查编译结果。",
+      "sections": []
+    },
+    "docs/skill-guides/liteparse.md": {
+      "overview": "说明如何用页面渲染图复核 OCR 对公式、上标和表格阅读顺序的识别，并解释坐标约定。",
+      "sections": []
+    },
+    "docs/skill-guides/literature-review.md": {
+      "overview": "通过范围综述示例说明如何报告检索覆盖和排除理由，并回到全文判断某项证据能否支持具体论点。",
+      "sections": []
+    },
+    "docs/skill-guides/marine-carbonate-chemistry.md": {
+      "overview": "以瓶采水样为例，说明怎样核对总碱度和溶解无机碳的单位，并区分欠饱和状态与实际溶解速率。",
+      "sections": []
+    },
+    "docs/skill-guides/markdown-mermaid-writing.md": {
+      "overview": "说明如何为连线标明含义、为图提供可读的文字说明，并逐项核对图中的关系与原始材料。",
+      "sections": []
+    },
+    "docs/skill-guides/market-research-reports.md": {
+      "overview": "以区域共享显微设施为例，说明如何核对市场口径和访谈样本，解释情景范围及其敏感性。",
+      "sections": []
+    },
+    "docs/skill-guides/markitdown.md": {
+      "overview": "以混合格式的项目资料为例，说明如何对照原件抽查科学记号、多栏版面和电子表格边界。",
+      "sections": []
+    },
+    "docs/skill-guides/matchms.md": {
+      "overview": "说明如何结合仪器条件、预处理和匹配峰数解释分值，并界定谱图库命中对化合物鉴定的证据强度。",
+      "sections": []
+    },
+    "docs/skill-guides/matlab.md": {
+      "overview": "以时间序列项目迁移为例，说明如何列出所需产品并检验数值结果、图形和 MAT 文件的兼容性。",
+      "sections": []
+    },
+    "docs/skill-guides/matplotlib.md": {
+      "overview": "以重复测量曲线和终点分布为例，说明怎样标明误差线的定义、样本量和单位，并在最终尺寸检查图稿。",
+      "sections": []
+    },
+    "docs/skill-guides/medchem.md": {
+      "overview": "说明如何保留无效结构和稳定标识符，以及为何结构警示仍需结合具体测定条件复核。",
+      "sections": []
+    },
+    "docs/skill-guides/modal.md": {
+      "overview": "以云端图像分析为例，说明如何按样本保存结果、核对文件和计数，并协调持久卷的读写。",
+      "sections": []
+    },
+    "docs/skill-guides/molecular-dynamics.md": {
+      "overview": "说明如何用独立重复评估采样差异，并结合力场选择和模拟时长解释看似稳定的轨迹。",
+      "sections": []
+    },
+    "docs/skill-guides/molfeat.md": {
+      "overview": "说明如何跟踪无效结构、固定特征顺序，并用相同的化学骨架划分比较不同表示的泛化表现。",
+      "sections": []
+    },
+    "docs/skill-guides/ncats-arax.md": {
+      "overview": "以已发表的基因与疾病关系为例，说明如何核对标识符、关系限定词和原始来源，识别不同提供方转发的同一证据。",
+      "sections": []
+    },
+    "docs/skill-guides/networkx.md": {
+      "overview": "说明有向性、重复边及权重的语义如何改变最短路和中心性，以及如何检验社群划分对参数的敏感性。",
+      "sections": []
+    },
+    "docs/skill-guides/neurokit2.md": {
+      "overview": "以心电与呼吸记录为例，说明如何检查时间戳、伪迹和波峰，并依据记录长度选择可解释的变异性指标。",
+      "sections": []
+    },
+    "docs/skill-guides/neuropixels-analysis.md": {
+      "overview": "说明如何结合原始采集信息、质量指标和人工审阅保存单元标签，并保留归属不确定的单元。",
+      "sections": []
+    },
+    "docs/skill-guides/nextflow.md": {
+      "overview": "以集群上的固定版本流程为例，说明怎样检查样本与参考资料的匹配，并逐项验证恢复运行后留下的产物。",
+      "sections": []
+    },
+    "docs/skill-guides/nmrglue.md": {
+      "overview": "说明如何依据参考信号核对 ppm 轴、检查相位与基线，以及零填充对插值和采集分辨率的不同影响。",
+      "sections": []
+    },
+    "docs/skill-guides/nwb-conversion.md": {
+      "overview": "指南用时钟对齐说明如何核对两个设备的同步证据，并区分文件结构检查与采集信息核验。",
+      "sections": []
+    },
+    "docs/skill-guides/omero-integration.md": {
+      "overview": "指南区分原始图像、像素数据与元数据导出，并说明用户组权限如何影响清单里能看到的对象。",
+      "sections": []
+    },
+    "docs/skill-guides/onekgpd.md": {
+      "overview": "指南说明队列中包含有亲缘关系的参与者，以及这对携带者计数和人群频率推断的影响。",
+      "sections": []
+    },
+    "docs/skill-guides/ontology-term-resolution.md": {
+      "overview": "指南通过样本标签说明如何检查候选术语的定义、同义词范围和适用语境，记录未解决的匹配。",
+      "sections": []
+    },
+    "docs/skill-guides/open-notebook.md": {
+      "overview": "指南说明如何核实资料是否完成文本提取和索引，并据模型提供方判断笔记内容的处理位置。",
+      "sections": []
+    },
+    "docs/skill-guides/openpiv.md": {
+      "overview": "指南解释如何区分实测向量与插补向量，以及插补、平滑和网格间距如何影响涡量估计。",
+      "sections": []
+    },
+    "docs/skill-guides/optimize-for-gpu.md": {
+      "overview": "指南说明异步执行和传输开销如何影响计时，并用近邻检索举例解释速度与召回率应怎样一起评估。",
+      "sections": []
+    },
+    "docs/skill-guides/pacsomatic.md": {
+      "overview": "指南区分准备检查和输入证据，说明样本配对、测序平台与文件内容各需要哪些记录支持。",
+      "sections": []
+    },
+    "docs/skill-guides/paper-lookup.md": {
+      "overview": "指南说明如何区分书目元数据、摘要与全文，以及如何从分页和返回字段判断检索覆盖范围。",
+      "sections": []
+    },
+    "docs/skill-guides/paperclip.md": {
+      "overview": "指南示范跨论文比较时怎样按相同字段记录结果，并逐项回看原文以核实数字和引语。",
+      "sections": []
+    },
+    "docs/skill-guides/paperzilla.md": {
+      "overview": "指南区分推荐就绪日期和论文发表日期，解释如何结合原文判断一项高相关性推荐的证据质量。",
+      "sections": []
+    },
+    "docs/skill-guides/parallel-web.md": {
+      "overview": "指南解释从已有名单补充字段和从开放范围发现实体各适用何时，并提示核对原始来源的日期和定义。",
+      "sections": []
+    },
+    "docs/skill-guides/pathml.md": {
+      "overview": "指南解释像素尺寸、实际面积和染色归一化如何影响跨切片的定量比较。",
+      "sections": []
+    },
+    "docs/skill-guides/pathway-enrichment.md": {
+      "overview": "指南用检测背景和基因标识映射说明富集结果为何会改变，并区分统计富集与通路活性的证据。",
+      "sections": []
+    },
+    "docs/skill-guides/peer-review.md": {
+      "overview": "指南区分报告规范的完整性与研究设计的有效性，并说明如何把缺失信息写成作者可以回应的问题。",
+      "sections": []
+    },
+    "docs/skill-guides/pennylane.md": {
+      "overview": "指南说明有限测量次数带来的不确定性，以及如何用参照解评估优化后电路的结果。",
+      "sections": []
+    },
+    "docs/skill-guides/phylogenetics.md": {
+      "overview": "指南区分基因树与物种树，解释取样、比对误差和定根假设如何影响对分支的解读。",
+      "sections": []
+    },
+    "docs/skill-guides/pi-agent.md": {
+      "overview": "指南说明如何从会话记录辨认运行进度与完成状态，以及如何核对扩展继承的进程权限。",
+      "sections": []
+    },
+    "docs/skill-guides/pkpd-modeling.md": {
+      "overview": "指南讨论不同参数组产生相近浓度曲线的情形，以及个体拟合和群体变异各需哪些证据。",
+      "sections": []
+    },
+    "docs/skill-guides/polars-bio.md": {
+      "overview": "指南用区间边界与计数单位说明怎样区分重叠记录数、覆盖长度和读段深度。",
+      "sections": []
+    },
+    "docs/skill-guides/polars.md": {
+      "overview": "指南用行数、非缺失数和唯一值数说明分母的差异，解释一对多连接为何会改变表观样本量。",
+      "sections": []
+    },
+    "docs/skill-guides/pptx-posters.md": {
+      "overview": "指南说明如何按印刷尺寸检查字体和可读性，并解释导出设置与查看软件对最终版面的影响。",
+      "sections": []
+    },
+    "docs/skill-guides/primekg.md": {
+      "overview": "指南说明图中边的类型、来源与遍历方向如何影响解释，以及重复边为何不能重复计为证据。",
+      "sections": []
+    },
+    "docs/skill-guides/protocolsio-integration.md": {
+      "overview": "指南说明如何区分已保存的版本快照、拟议修改和外部平台实际发布的记录。",
+      "sections": []
+    },
+    "docs/skill-guides/pufferlib.md": {
+      "overview": "指南解释真正终止与达到时间上限的差异，以及奖励定义和评估条件如何影响策略得分。",
+      "sections": []
+    },
+    "docs/skill-guides/pybamm.md": {
+      "overview": "指南说明单凭电压拟合难以唯一确定动力学参数，并界定等温模型能回答的问题。",
+      "sections": []
+    },
+    "docs/skill-guides/pycalphad.md": {
+      "overview": "指南说明相选择如何改变平衡结果，以及为何从平衡计算推断实际冷却后的组织还需要动力学证据。",
+      "sections": []
+    },
+    "docs/skill-guides/pydeseq2.md": {
+      "overview": "指南解释批次与处理完全混杂时的估计困难，并区分倍数变化收缩和 Wald 检验各回答的问题。",
+      "sections": []
+    },
+    "docs/skill-guides/pydicom.md": {
+      "overview": "指南说明解码与显示设置如何影响像素解释，并指出去标识化审查还需检查图像上的可识别文字。",
+      "sections": []
+    },
+    "docs/skill-guides/pyhealth.md": {
+      "overview": "指南说明为什么需要以预定的预测时点界定可用特征，并以出院信息举例说明时间泄漏。",
+      "sections": []
+    },
+    "docs/skill-guides/pymatgen.md": {
+      "overview": "指南说明数值容差如何改变空间群判定，以及格式转换时应核对哪些结构属性。",
+      "sections": []
+    },
+    "docs/skill-guides/pymc.md": {
+      "overview": "指南说明采样收敛与参数可辨识性各需哪些证据，以及预测新群组时怎样纳入组间差异。",
+      "sections": []
+    },
+    "docs/skill-guides/pymoo.md": {
+      "overview": "指南解释怎样用原始单位核对约束残差，并介绍目标尺度和搜索预算对前沿近似的影响。",
+      "sections": []
+    },
+    "docs/skill-guides/pyopenms.md": {
+      "overview": "指南用同分异构体和加合物说明质量匹配的歧义，并区分肽谱匹配与蛋白质层面的错误率。",
+      "sections": []
+    },
+    "docs/skill-guides/pysam.md": {
+      "overview": "指南说明比对质量、成对读段重叠和深度上限如何影响同一样本的覆盖统计。",
+      "sections": []
+    },
+    "docs/skill-guides/pytdc.md": {
+      "overview": "指南说明骨架划分后仍可能存在的相似样本与重复记录，并提示检查各数据分区的实际组成。",
+      "sections": []
+    },
+    "docs/skill-guides/pytorch-lightning.md": {
+      "overview": "指南说明独立样本划分、设备数和数值精度如何影响验证指标及不同训练运行的可比性。",
+      "sections": []
+    },
+    "docs/skill-guides/pyzotero.md": {
+      "overview": "指南说明批量更新后怎样逐条核对结果，并依据失败条目安排重试以避免重复写入。",
+      "sections": []
+    },
+    "docs/skill-guides/qiime2-amplicon.md": {
+      "overview": "指南解释测序读数、群落组成与分类分辨率的关系，并指出数据库覆盖会影响注释。",
+      "sections": []
+    },
+    "docs/skill-guides/qiskit.md": {
+      "overview": "指南说明如何结合量子位顺序、寄存器和转译布局解读输出，以及噪声模型适用的范围。",
+      "sections": []
+    },
+    "docs/skill-guides/qutip.md": {
+      "overview": "指南说明频率单位、环境假设和希尔伯特空间截断如何改变模型预测。",
+      "sections": []
+    },
+    "docs/skill-guides/rdkit.md": {
+      "overview": "指南用原始记录标识串联解析结果和无效条目，解释盐型、立体化学及指纹选择会怎样改变比较结果。",
+      "sections": []
+    },
+    "docs/skill-guides/relion.md": {
+      "overview": "指南说明为何要追溯两组颗粒的分配历史，并提示读者结合掩膜影响、局部分辨率和方向性解读全局指标。",
+      "sections": []
+    },
+    "docs/skill-guides/relsa-severity-assessment.md": {
+      "overview": "指南区分特定时点的评分预测与达到人道终点的时间，并说明现场福利观察和获批终点标准具有优先权。",
+      "sections": []
+    },
+    "docs/skill-guides/research-grants.md": {
+      "overview": "指南展示怎样用要求对照表把公告条款定位到草稿，并标出仍需研究者或机构确认的事项。",
+      "sections": []
+    },
+    "docs/skill-guides/research-lookup.md": {
+      "overview": "指南说明核查书目信息、勘误和原文论据的必要性，并提醒读者区分证据空白和检索遗漏。",
+      "sections": []
+    },
+    "docs/skill-guides/rowan.md": {
+      "overview": "指南解释同一化合物的表示选择怎样影响预测，并提示批量计算前核对账户可用方法和费用。",
+      "sections": []
+    },
+    "docs/skill-guides/scanpy.md": {
+      "overview": "指南用供体数据说明细胞类型注释需要哪些证据，以及为何组间比较要保留独立样本这一重复单位。",
+      "sections": []
+    },
+    "docs/skill-guides/scholar-evaluation.md": {
+      "overview": "指南解释序数评分、评审者分歧和权重敏感性，帮助读者把反馈落在作品的具体证据上。",
+      "sections": []
+    },
+    "docs/skill-guides/scientific-brainstorming.md": {
+      "overview": "指南介绍如何先独立提出想法，再比较支持证据和反例，并记录未达成共识的研究方向。",
+      "sections": []
+    },
+    "docs/skill-guides/scientific-critical-thinking.md": {
+      "overview": "指南示范如何区分报告缺失与已证实的方法缺陷，并将证据确定性评价限定到具体比较和结局。",
+      "sections": []
+    },
+    "docs/skill-guides/scientific-schematics.md": {
+      "overview": "指南列出作者应逐项核实的文字、箭头方向和缺失组件，提醒读者留意栅格图片的分辨率限制。",
+      "sections": []
+    },
+    "docs/skill-guides/scientific-slides.md": {
+      "overview": "指南引导读者逐页检查论点、证据和预计讲述时间，核实图中单位、比较组与不确定性。",
+      "sections": []
+    },
+    "docs/skill-guides/scientific-visualization.md": {
+      "overview": "指南解释平滑、分箱、坐标轴和缺失值处理怎样影响读图，并要求按实际发表媒介检查最终版本。",
+      "sections": []
+    },
+    "docs/skill-guides/scientific-writing.md": {
+      "overview": "指南通过因果措辞和等效性判断说明文字润色如何改变主张强度，也交代作者核实证据与披露的责任。",
+      "sections": []
+    },
+    "docs/skill-guides/scikit-bio.md": {
+      "overview": "指南说明取样深度、组内离散度及重复测量如何影响多样性比较与 PERMANOVA 的解释。",
+      "sections": []
+    },
+    "docs/skill-guides/scikit-learn.md": {
+      "overview": "指南示范按受试者、地点或时间划分数据，并在训练折内拟合预处理，以评估模型对新数据的表现。",
+      "sections": []
+    },
+    "docs/skill-guides/scikit-survival.md": {
+      "overview": "指南解释区分度指标和概率校准衡量的不同性质，并说明随访范围及竞争事件如何限制概率估计。",
+      "sections": []
+    },
+    "docs/skill-guides/scvelo.md": {
+      "overview": "指南用基因相图和模型拟合帮助判断方向性证据，并说明潜在时间与实际经过时间的区别。",
+      "sections": []
+    },
+    "docs/skill-guides/scvi-tools.md": {
+      "overview": "指南说明批次与生物条件混杂时整合可能掩盖信号，也区分细胞层面后验比较与生物学重复。",
+      "sections": []
+    },
+    "docs/skill-guides/seaborn.md": {
+      "overview": "指南用配对变化和重复测量说明为何要明确每个点或区间代表什么，并检查连线是否跨过缺失观测。",
+      "sections": []
+    },
+    "docs/skill-guides/shap.md": {
+      "overview": "指南解释背景人群、特征相关性与模型输出尺度如何改变归因结果，并示例核对贡献值的可加性。",
+      "sections": []
+    },
+    "docs/skill-guides/simpy.md": {
+      "overview": "指南说明怎样区分单次运行内的相关观测与独立重复，并检查预热期、运行时长和时间加权统计。",
+      "sections": []
+    },
+    "docs/skill-guides/stable-baselines3.md": {
+      "overview": "指南区分评估回合间的波动与独立训练策略之间的差异，并解释回报对环境与奖励定义的依赖。",
+      "sections": []
+    },
+    "docs/skill-guides/statistical-analysis.md": {
+      "overview": "指南用非显著结果和秩检验说明常见解释误区，强调先确定独立观测单位与实际关心的效应。",
+      "sections": []
+    },
+    "docs/skill-guides/statistical-power.md": {
+      "overview": "指南解释独立个体数与个体内重复测量数的区别，并展示如何考察不同假设下样本量结论的变化。",
+      "sections": []
+    },
+    "docs/skill-guides/statsmodels.md": {
+      "overview": "指南提醒读者在相同观测集上比较模型，并说明参数估计的不确定性与未来单次观测的不确定性有何区别。",
+      "sections": []
+    },
+    "docs/skill-guides/sympy.md": {
+      "overview": "指南借助平方根、对数和约分说明定义域、分支及原式排除点为何应伴随简化结果一起报告。",
+      "sections": []
+    },
+    "docs/skill-guides/tellurium.md": {
+      "overview": "指南解释物质的量、浓度及区室体积的关系，并说明模型重放与实验校准各自检验的内容。",
+      "sections": []
+    },
+    "docs/skill-guides/tiledbvcf.md": {
+      "overview": "指南说明坐标约定、缺失记录和已判定等位基因分母怎样影响区域查询及频率解读。",
+      "sections": []
+    },
+    "docs/skill-guides/timesfm-forecasting.md": {
+      "overview": "指南讨论缺失时点处理与未来信息泄漏，并建议在目标数据上核验预测区间的实际覆盖率。",
+      "sections": []
+    },
+    "docs/skill-guides/torch-geometric.md": {
+      "overview": "指南解释同一图上的标签划分与独立新图测试如何回答不同问题，并提醒检查跨分区的关联结构。",
+      "sections": []
+    },
+    "docs/skill-guides/torchdrug.md": {
+      "overview": "指南通过分子骨架划分、重复结构核查和版本匹配，说明如何判断模型对陌生化学结构的泛化能力。",
+      "sections": []
+    },
+    "docs/skill-guides/transformers.md": {
+      "overview": "指南用文档分类说明如何核对标签顺序、截断和留出划分，并将模型输出与任务专用基线比较。",
+      "sections": []
+    },
+    "docs/skill-guides/treatment-plans.md": {
+      "overview": "指南说明文档结构检查的覆盖范围，列出仍需负责临床团队实质性核对和签署的内容。",
+      "sections": []
+    },
+    "docs/skill-guides/umap-learn.md": {
+      "overview": "指南示例比较距离度量、邻域设置和随机种子，并回到原始特征核验图上观察到的分组。",
+      "sections": []
+    },
+    "docs/skill-guides/uncertainty-and-units.md": {
+      "overview": "指南说明共同校准误差会怎样影响结果，以及何时应检验线性近似并采用蒙特卡洛传播。",
+      "sections": []
+    },
+    "docs/skill-guides/usfiscaldata.md": {
+      "overview": "指南用财政年度累计额说明跨月求和的重复计数风险，并区分统计期间、事件日期与发布日期。",
+      "sections": []
+    },
+    "docs/skill-guides/vaex.md": {
+      "overview": "指南指出排序、连接及格式转换可能带来的内存开销，并说明分箱分辨率怎样掩盖稀疏观测。",
+      "sections": []
+    },
+    "docs/skill-guides/venue-templates.md": {
+      "overview": "指南区分随附的起草模板与主办方当期文件，提醒按投稿阶段核实匿名、页数和独立附件要求。",
+      "sections": []
+    },
+    "docs/skill-guides/waypoint-bio.md": {
+      "overview": "指南解释未知分类单元和分类层级差异如何影响词表覆盖率，帮助判断两个样本的嵌入是否可比。",
+      "sections": []
+    },
+    "docs/skill-guides/what-if-oracle.md": {
+      "overview": "指南区分情景合理性与有数据支持的预测概率，并用样本损耗等变化检验计划在不同假设下的可行性。",
+      "sections": []
+    },
+    "docs/skill-guides/zarr-python.md": {
+      "overview": "指南指出未写入的数据块可能返回填充值，示范如何核查写入完整性、轴标识和测量单位。",
+      "sections": []
+    },
+    "docs/skills.md": {
+      "overview": "技术目录将每项技能的描述与实际文件相连，适合按研究任务定位工具，或比较同一类工具各自解决的问题。",
+      "sections": [
+        {
+          "title": "区分目录与技能正文",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "目录按领域编排，摘要依据每个技能的描述。读者可以继续查看技能文件中的环境、已验证版本和局限，也可以切换到图解指南。",
+          "tourOrder": 2
+        },
+        {
+          "title": "用数据问题缩小范围",
+          "lineRange": [
+            194,
+            203
+          ],
+          "explanation": "这一组条目覆盖表格计算、空间数据、图网络、单位与误差和统计制图。先辨认数据类型和所需输出，可以更快找到对应的技能。",
+          "tourOrder": 2
+        },
+        {
+          "title": "按研究阶段浏览",
+          "lineRange": [
+            252,
+            267
+          ],
+          "explanation": "分析与方法部分把实验设计、探索分析、文献综述、统计推断和写作编排在一起，方便读者从研究流程中的具体问题出发选择条目。",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "plugin.json": {
+      "overview": "兼容客户端可以从这份短清单识别整个科学技能集合，它还给维护者提供了核对版本和许可的固定位置。",
+      "sections": [
+        {
+          "title": "识别集合",
+          "lineRange": [
+            2,
+            5
+          ],
+          "explanation": "模式地址指向 Agent Plugins 1.0.0 规范。名称和版本标识该集合，描述字段交代了技能的研究用途。",
+          "tourOrder": 1
+        },
+        {
+          "title": "查找来源与许可",
+          "lineRange": [
+            6,
+            12
+          ],
+          "explanation": "作者信息以及项目主页、仓库地址和许可字段列出了集合的发布方、上游来源和使用条款。",
+          "tourOrder": 1
+        },
+        {
+          "title": "浏览主题关键词",
+          "lineRange": [
+            13,
+            22
+          ],
+          "explanation": "关键词覆盖科学研究和若干学科，帮助客户端与读者按主题识别这个集合。",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "pyproject.toml": {
+      "overview": "声明 Python 项目的版本与维护工具依赖，并指定 pytest 的收集目录和模块导入模式。",
+      "sections": []
+    },
+    "scan_pr_skills.py": {
+      "overview": "扫描拉取请求涉及的技能目录，将结果整理为 Markdown 评论，并按设置的严重程度返回状态。",
+      "sections": []
+    },
+    "scan_skills.py": {
+      "overview": "根据内容变化安排增量或完整扫描，复用已有结果，同时生成可读报告和机器可读记录。",
+      "sections": []
+    },
+    "scripts/generate_skill_image.py": {
+      "overview": "读取技能说明、参考资料及配套文件清单，先提炼图示内容，再调用图像模型生成技能说明图。",
+      "sections": []
+    },
+    "skills/13c-metabolic-flux/SKILL.md": {
+      "overview": "根据稳态碳-13同位素标记数据估算细胞内代谢通量，并给出预测的标记分布和通量区间。",
+      "sections": []
+    },
+    "skills/aeon/SKILL.md": {
+      "overview": "对单变量或多变量时间序列进行分类、预测、聚类和异常检测，输出与研究问题对应的预测值或区段标签。",
+      "sections": []
+    },
+    "skills/aeon/references/anomaly_detection.md": {
+      "overview": "区分单条时间序列与多序列集合的异常检测器，解释基于距离、分布及孤立程度的评分。",
+      "sections": []
+    },
+    "skills/aeon/references/classification.md": {
+      "overview": "按卷积、字典、距离和统计特征整理时间序列分类器，列出选择模型时需核实的数据特征。",
+      "sections": []
+    },
+    "skills/aeon/references/clustering.md": {
+      "overview": "比较时间序列的划分、弹性距离、谱聚类等方法，并说明序列平均方式会影响聚类中心。",
+      "sections": []
+    },
+    "skills/aeon/references/datasets_benchmarking.md": {
+      "overview": "说明如何查找时间序列基准数据、读取本地档案、设置缓存及对照公开评测结果。",
+      "sections": []
+    },
+    "skills/aeon/references/distances.md": {
+      "overview": "解释逐点对齐与弹性对齐的距离度量，并示范怎样取得成对距离或最优对齐路径。",
+      "sections": []
+    },
+    "skills/aeon/references/forecasting.md": {
+      "overview": "区分单一预测步长与完整预测轨迹，说明如何按时间评估模型并避免外生变量泄漏未来信息。",
+      "sections": []
+    },
+    "skills/aeon/references/networks.md": {
+      "overview": "梳理 aeon 中用于构建序列模型的卷积、循环及多层感知机等 Keras 网络组件。",
+      "sections": []
+    },
+    "skills/aeon/references/regression.md": {
+      "overview": "比较根据整条时间序列预测一个连续目标值的距离、卷积、特征及混合回归方法。",
+      "sections": []
+    },
+    "skills/aeon/references/segmentation.md": {
+      "overview": "介绍从时间序列识别变化点和区段边界的多种算法，并区分边界与逐时点状态标签。",
+      "sections": []
+    },
+    "skills/aeon/references/similarity_search.md": {
+      "overview": "对比精确子序列匹配与整条序列近似检索，说明如何通过矩阵轮廓识别重复和异常片段。",
+      "sections": []
+    },
+    "skills/aeon/references/transformations.md": {
+      "overview": "按预处理、卷积、统计量和字典表示整理时间序列变换，说明各类方法输出的特征。",
+      "sections": []
+    },
+    "skills/alphagenome/SKILL.md": {
+      "overview": "查询 AlphaGenome Atlas 中人类单核苷酸变异的预计算结果，并解读模型预测的组织特异性调控变化。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/SKILL.md": {
+      "overview": "依据分析方法的预期用途和适用规范，整理准确度、精密度和方法比较等验证证据。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/assets/validation-protocol-template.md": {
+      "overview": "为分析方法验证方案预留预期用途、事先确定的验收标准、试验设计和材料记录栏。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/assets/validation-report-template.md": {
+      "overview": "提供验证报告的填写结构，将响应、准确度、精密度和范围下限等结果追溯到保留的记录。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/references/compendial-and-clsi.md": {
+      "overview": "按用途列出 USP、CLSI 和 ISO 等标准，说明各文件的适用范围及官方获取途径。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/references/framework-selection.md": {
+      "overview": "用待测对象、预期用途与监管场景梳理适用框架，并解释多套规范并存时如何分别记录依据。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/references/ich-m10-bioanalytical.md": {
+      "overview": "对照 ICH M10 中色谱法与配体结合法的要求，解释质控水平、批次验收及实际样本复测的含义。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/references/ich-q2r2.md": {
+      "overview": "依据 ICH Q2(R2) 的表格说明不同测量属性对应的验证特性、报告范围与建议数据。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/references/source-ledger.md": {
+      "overview": "汇总 ICH 原始文件及 USP、CLSI、ISO 的官方出版信息，区分可核对的正文和出版元数据。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/references/statistics.md": {
+      "overview": "解释校准曲线的残差、失拟检验、方差不齐与加权回归，以及单看决定系数的局限。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/_catalog.py": {
+      "overview": "将测量属性别名映射到规范名称，供验证计划按适用框架选择待考察的特性。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/_common.py": {
+      "overview": "集中实现输入校验、数据表读写、概率分布、回归和方差估计，供各项验证计算复用。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/check_accuracy_precision.py": {
+      "overview": "按浓度水平评估准确度，在给出组别时估算组内重复性、组间差异和中间精密度。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/check_bioanalytical_run.py": {
+      "overview": "按 ICH M10 检查校准点和质控样本，评估实际样本复测及适用的总误差指标。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/check_detection_limits.py": {
+      "overview": "从空白或低浓度校准数据估算检测限和定量限，并检查定量限附近的实测结果。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/check_response.py": {
+      "overview": "拟合校准水平与仪器响应的关系，通过残差、加权拟合和失拟检验评估线性表现。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/compare_methods.py": {
+      "overview": "用配对测量比较两种分析方法，估算偏倚、一致性界限和预设容许范围内的等效性。",
+      "sections": []
+    },
+    "skills/analytical-method-validation/scripts/plan_validation.py": {
+      "overview": "依据方法用途及所选规范生成验证研究计划，列出拟考察的特性、设计和验收记录。",
+      "sections": []
+    },
+    "skills/anndata/SKILL.md": {
+      "overview": "用 AnnData 对齐单细胞测量矩阵、细胞与特征注释，并以 H5AD 或 Zarr 格式存取。",
+      "sections": []
+    },
+    "skills/anndata/references/best_practices.md": {
+      "overview": "通过稀疏存储、分类变量、磁盘后端及视图拷贝说明怎样控制 AnnData 的内存开销。",
+      "sections": []
+    },
+    "skills/anndata/references/concatenation.md": {
+      "overview": "说明沿样本轴或特征轴合并 AnnData 时，标识匹配及内外连接如何改变结果矩阵。",
+      "sections": []
+    },
+    "skills/anndata/references/data_structure.md": {
+      "overview": "逐项解释 AnnData 的主矩阵、观测和变量注释、替代表达层及各自的轴对应关系。",
+      "sections": []
+    },
+    "skills/anndata/references/io_operations.md": {
+      "overview": "比较 H5AD、Zarr 与文本表格的读写方式，标明不同格式可以保存哪些数组和注释。",
+      "sections": []
+    },
+    "skills/anndata/references/manipulation.md": {
+      "overview": "通过索引、名称、布尔掩码和注释条件示范如何筛选观测或变量并操作 AnnData 子集。",
+      "sections": []
+    },
+    "skills/arbor/SKILL.md": {
+      "overview": "将可重复评估的研究改动组织成假设树，记录各次试验的证据，并在留出数据上比较候选结果。",
+      "sections": []
+    },
+    "skills/arboreto/SKILL.md": {
+      "overview": "从群体或单细胞表达矩阵推断候选基因调控网络，按关联重要性列出转录因子及其候选靶基因。",
+      "sections": []
+    },
+    "skills/astropy/SKILL.md": {
+      "overview": "Astropy 技能入口按物理量、坐标、文件格式等主题索引常见任务。每个小节都列出对象、操作和可继续阅读的参考文件。",
+      "sections": [
+        {
+          "title": "从单位索引到专页",
+          "lineRange": [
+            68,
+            94
+          ],
+          "explanation": "物理量小节把创建、转换和运算归到 astropy.units，并将详细约定交给单位专页。紧邻的 SkyCoord 小节说明天球位置还需要坐标系，比较两个位置时可以用角距表示它们的分离。",
+          "tourOrder": 3
+        },
+        {
+          "title": "辨认图像坐标顺序",
+          "lineRange": [
+            158,
+            174
+          ],
+          "explanation": "WCS 使用 FITS 头建立像素与天球坐标的映射。Astropy 的高层像素接口按 (x, y) 取值，NumPy 图像按行列取值，而 FITS 的参考像素采用从 1 开始的编号。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "skills/astropy/references/coordinates.md": {
+      "overview": "说明如何表示带单位的天球位置、转换参考系并匹配星表，以及观测时间在变换中的作用。",
+      "sections": []
+    },
+    "skills/astropy/references/cosmology.md": {
+      "overview": "比较内置和自定义宇宙学模型，说明如何由红移及模型参数计算距离和宇宙年龄。",
+      "sections": []
+    },
+    "skills/astropy/references/fits.md": {
+      "overview": "介绍 FITS 图像与表格的读写、头部和数据单元的对应关系，以及内存映射的使用条件。",
+      "sections": []
+    },
+    "skills/astropy/references/review.md": {
+      "overview": "记录 Astropy 8.0.1 对光谱单位、坐标匹配、时间和 FITS 等接口进行的合成数据检验。",
+      "sections": []
+    },
+    "skills/astropy/references/tables.md": {
+      "overview": "说明如何用天文表格保存带单位和掩码的列，完成行列筛选、连接和文件读写。",
+      "sections": []
+    },
+    "skills/astropy/references/time.md": {
+      "overview": "对照时间表示格式与物理时间尺度，说明如何处理天文时间点、时间间隔和尺度转换。",
+      "sections": []
+    },
+    "skills/astropy/references/units.md": {
+      "overview": "这份参考页用可读的小例子解释数值如何携带单位。它也列出了跨量纲换算时需要声明的物理关系。",
+      "sections": [
+        {
+          "title": "保留数值的单位",
+          "lineRange": [
+            5,
+            38
+          ],
+          "explanation": "示例把标量或数组和单位组合成 Quantity。对象分别保存数值与单位，调用 to 时会按目标单位换算，例如把秒差距表示为千米。",
+          "tourOrder": 3
+        },
+        {
+          "title": "显式声明物理等价关系",
+          "lineRange": [
+            70,
+            96
+          ],
+          "explanation": "波长与频率之间的换算要指定光谱等价关系。多普勒换算还需声明静止频率或波长以及采用的速度约定，同一个观测量在不同约定下可得到不同数值。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "skills/astropy/references/wcs_and_other_modules.md": {
+      "overview": "说明如何从影像元数据恢复世界坐标系，并在像素坐标与天球位置间进行双向映射。",
+      "sections": []
+    },
+    "skills/autoskill/SKILL.md": {
+      "overview": "按用户指定的时间范围分析 Screenpipe 活动摘要，识别重复的研究工作并生成待审阅的技能建议。",
+      "sections": []
+    },
+    "skills/bgpt-paper-search/SKILL.md": {
+      "overview": "按主题或 DOI 检索研究论文，将全文中支持具体论断的实验、统计结果和限制整理为证据记录。",
+      "sections": []
+    },
+    "skills/bids/SKILL.md": {
+      "overview": "按 BIDS 组织神经科学数据，检查目录和元数据规范，并查询符合研究条件的采集记录和衍生数据。",
+      "sections": []
+    },
+    "skills/bids/references/beps.yml": {
+      "overview": "汇集 BIDS 扩展提案的编号、主题、状态和相关文档，便于辨别已纳入规范与仍在讨论的内容。",
+      "sections": []
+    },
+    "skills/bids/references/bids_schema.json": {
+      "overview": "保存机器可读的 BIDS 模式，描述实体、文件命名规则、元数据及不同文件之间的关联条件。",
+      "sections": []
+    },
+    "skills/bids/references/bids_specification.md": {
+      "overview": "按规范顺序列出 BIDS 文件名实体、目录类型、文件扩展名及数据集必备文件。",
+      "sections": []
+    },
+    "skills/bids/references/conversion_tools.md": {
+      "overview": "比较几种 DICOM 转 BIDS 工具的输入组织和命名映射方式，说明已有研究与新采集数据的差异。",
+      "sections": []
+    },
+    "skills/bids/references/core_workflows.md": {
+      "overview": "通过实例说明如何组织 BIDS 目录、创建数据集描述、查询采集记录及核查衍生数据。",
+      "sections": []
+    },
+    "skills/bids/references/metadata_fields.md": {
+      "overview": "解释影像和电生理元数据中的单位、时序、方向和场图关联，便于核对采集记录。",
+      "sections": []
+    },
+    "skills/bids/scripts/update_schema.py": {
+      "overview": "从官方公开来源更新缓存的 BIDS 模式和扩展提案目录，并在写入前检查下载内容。",
+      "sections": []
+    },
+    "skills/biopython/SKILL.md": {
+      "overview": "解析序列和结构文件，整理带注释的生物记录，并从公开数据库检索可追溯的资料。",
+      "sections": []
+    },
+    "skills/bioservices/SKILL.md": {
+      "overview": "通过 Python 查询多个生物数据库，把蛋白质注释、通路记录和标识符映射整理为可追溯的表格。",
+      "sections": []
+    },
+    "skills/bulk-rnaseq/SKILL.md": {
+      "overview": "将群体 RNA 测序读段或定量结果整理为基因与样本的计数矩阵，并记录样本信息、质控结果和参考版本。",
+      "sections": []
+    },
+    "skills/cantera/SKILL.md": {
+      "overview": "模拟均相反应体系的温度与组分随时间的变化，并报告模型估算的点火延迟和数值误差检查结果。",
+      "sections": []
+    },
+    "skills/cellprofiler/SKILL.md": {
+      "overview": "分析显微图像并分割细胞核，输出各视野的计数、逐对象荧光强度和分割叠加图。",
+      "sections": []
+    },
+    "skills/cellxgene-census/SKILL.md": {
+      "overview": "按物种、组织或细胞注释查询指定版本的 CELLxGENE Census，提取公开细胞元数据和表达矩阵子集。",
+      "sections": []
+    },
+    "skills/cellxgene-census/references/api_access.md": {
+      "overview": "说明如何锁定 Census 发布版本、确认可用嵌入并追溯来源数据集对应的 H5AD 文件。",
+      "sections": []
+    },
+    "skills/cellxgene-census/references/census_schema.md": {
+      "overview": "解释 Census 中数据集元信息、细胞与基因索引、表达层及空间测序数据的组织方式。",
+      "sections": []
+    },
+    "skills/cellxgene-census/references/common_patterns.md": {
+      "overview": "根据查询规模选择元数据、矩阵子集或分块读取，并说明如何核对原始细胞与基因测量覆盖。",
+      "sections": []
+    },
+    "skills/cellxgene-census/references/core_workflow_patterns.md": {
+      "overview": "用版本化查询示例说明如何浏览数据集、提取表达、读取空间记录和组织多数据集分析。",
+      "sections": []
+    },
+    "skills/cirq/SKILL.md": {
+      "overview": "用 Cirq 表达量子电路并在理想或含噪条件下评估测量结果，支持面向 Google 量子硬件的适配。",
+      "sections": []
+    },
+    "skills/cirq/references/building.md": {
+      "overview": "说明如何选择量子位、构造单量子位和多量子位门，并将操作编排为具有明确层次的量子电路。",
+      "sections": []
+    },
+    "skills/cirq/references/experiments.md": {
+      "overview": "以参数扫描、VQE、QAOA 和相位估计为例，说明如何获得观测量并解释采样结果。",
+      "sections": []
+    },
+    "skills/cirq/references/hardware.md": {
+      "overview": "对照不同量子计算服务的设备能力、校准资料与接口版本，介绍运行前需核对的硬件条件。",
+      "sections": []
+    },
+    "skills/cirq/references/noise.md": {
+      "overview": "解释量子噪声通道、弛豫和非对称读出误差，比较噪声模型与基准测量的适用范围。",
+      "sections": []
+    },
+    "skills/cirq/references/review.md": {
+      "overview": "记录 Cirq 1.7.0 的本地数值核验，涵盖线路变换、噪声和实验示例，并注明各硬件服务的核对范围。",
+      "sections": []
+    },
+    "skills/cirq/references/simulation.md": {
+      "overview": "比较态矢量、密度矩阵与抽样测量，说明如何读取期望值、约化态和带噪电路结果。",
+      "sections": []
+    },
+    "skills/cirq/references/transformation.md": {
+      "overview": "说明编译、简化、路由和测量变换如何影响电路表示，以及如何追踪最终量子位排列。",
+      "sections": []
+    },
+    "skills/citation-management/SKILL.md": {
+      "overview": "检索文献、核对 DOI 和出版元数据，生成一致的 BibTeX 条目并检查稿件中的引用。",
+      "sections": []
+    },
+    "skills/citation-management/assets/bibtex_template.bib": {
+      "overview": "提供含占位标识的多种 BibTeX 条目样例，供核对期刊论文、图书等书目类型的写法。",
+      "sections": []
+    },
+    "skills/citation-management/assets/citation_checklist.md": {
+      "overview": "将投稿前引用审校拆成元数据核对、必填字段、DOI 查验和格式一致性等检查项。",
+      "sections": []
+    },
+    "skills/citation-management/references/api_contracts.md": {
+      "overview": "汇总书目客户端依赖的外部接口约定、官方依据及记录过的核验范围。",
+      "sections": []
+    },
+    "skills/citation-management/references/best_practices.md": {
+      "overview": "整理从制定文献检索策略、核对元数据到维护高质量 BibTeX 书目的一组做法。",
+      "sections": []
+    },
+    "skills/citation-management/references/bibtex_formatting.md": {
+      "overview": "按期刊论文、图书和会议论文等条目类型说明 BibTeX 必填字段与排版约定。",
+      "sections": []
+    },
+    "skills/citation-management/references/citation_validation.md": {
+      "overview": "说明如何逐条验证引用的 DOI、必填字段、作者姓名格式和书目一致性。",
+      "sections": []
+    },
+    "skills/citation-management/references/core_workflow.md": {
+      "overview": "将论文发现、元数据提取与补查、BibTeX 排版及最终核验串成完整的书目整理流程。",
+      "sections": []
+    },
+    "skills/citation-management/references/example_workflows.md": {
+      "overview": "用建立论文书目、批量转换 DOI、清理旧书目和寻找奠基文献四个案例展示产出。",
+      "sections": []
+    },
+    "skills/citation-management/references/google_scholar_search.md": {
+      "overview": "介绍用关键词、精确短语、限定运算和筛选条件查找 Google Scholar 记录的策略。",
+      "sections": []
+    },
+    "skills/citation-management/references/metadata_extraction.md": {
+      "overview": "说明如何从 DOI、PMID、arXiv 标识或来源网址定位书目记录并提取出版元数据。",
+      "sections": []
+    },
+    "skills/citation-management/references/pubmed_search.md": {
+      "overview": "解释 PubMed 的主题词、字段标签和组合检索如何帮助收窄生物医学文献范围。",
+      "sections": []
+    },
+    "skills/citation-management/references/script_reference.md": {
+      "overview": "列出随附的文献检索、元数据提取和引文整理脚本，并说明每个工具接受的参数。",
+      "sections": []
+    },
+    "skills/citation-management/references/search_strategies.md": {
+      "overview": "并列说明 Google Scholar 搜索运算符与 PubMed 字段和主题词的适用检索情形。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/_common.py": {
+      "overview": "为书目脚本统一实现 BibTeX 解析、条目渲染、页码格式化及引用键清理。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/doi_to_bibtex.py": {
+      "overview": "接收论文 DOI，通过内容协商向标识服务获取对应的 BibTeX 书目条目。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/extract_metadata.py": {
+      "overview": "接收 DOI、PMID、arXiv 编号或网址，通过对应服务提取引用所需的书目信息。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/format_bibtex.py": {
+      "overview": "清理和统一 BibTeX 字段，对已有书目排序并合并重复条目。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/search_google_scholar.py": {
+      "overview": "查询 Google Scholar 并收集返回记录，支持把论文元数据转换为 BibTeX。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/search_openalex.py": {
+      "overview": "检索 OpenAlex 作品记录，按所需格式导出结构化 JSON 或 BibTeX 结果。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/search_pubmed.py": {
+      "overview": "通过 PubMed 的 E-utilities 检索医学论文，将返回的记录整理成可导出的书目。",
+      "sections": []
+    },
+    "skills/citation-management/scripts/validate_citations.py": {
+      "overview": "审查 BibTeX 条目的完整性、重复项和 DOI，并可核对稿件实际使用的引用键。",
+      "sections": []
+    },
+    "skills/clinical-decision-support/SKILL.md": {
+      "overview": "用汇总或合成数据编制临床决策支持研究的评估计划、证据概况和治理记录。",
+      "sections": []
+    },
+    "skills/clinical-reports/SKILL.md": {
+      "overview": "以经过核实的来源事实及合成、去标识或汇总资料起草临床研究报告，并检查结构和内部一致性。",
+      "sections": []
+    },
+    "skills/cobrapy/SKILL.md": {
+      "overview": "在给定约束和目标下分析代谢网络，计算可能的通量分布及单条反应的可行范围。",
+      "sections": []
+    },
+    "skills/consciousness-council/SKILL.md": {
+      "overview": "围绕科研决策模拟多种观点，将证据、假设和价值取舍分开记录，形成附条件的建议。",
+      "sections": []
+    },
+    "skills/dask/SKILL.md": {
+      "overview": "将表格、数组和一般 Python 计算拆成可调度的分区任务，支持处理超出单机内存的数据。",
+      "sections": []
+    },
+    "skills/dask/references/arrays.md": {
+      "overview": "解释 Dask 数组如何按块处理多维数据，以及分块形状、重叠边界和轴选择如何影响计算。",
+      "sections": []
+    },
+    "skills/dask/references/bags.md": {
+      "overview": "说明如何分区处理文本和半结构化记录，并用映射、筛选与归约完成集合统计。",
+      "sections": []
+    },
+    "skills/dask/references/best-practices.md": {
+      "overview": "说明如何根据内存、块大小和调度开销选择计算方案，并借助诊断界面定位瓶颈。",
+      "sections": []
+    },
+    "skills/dask/references/dataframes.md": {
+      "overview": "说明如何读写分区表、声明列类型并按索引组织计算，以及分组汇总和跨分区移动的代价。",
+      "sections": []
+    },
+    "skills/dask/references/futures.md": {
+      "overview": "解释 Future 的即时提交、任务依赖、结果收集及数据分发，便于管理持续变化的任务集合。",
+      "sections": []
+    },
+    "skills/dask/references/review.md": {
+      "overview": "记录在 Dask 2026.8.0 中对分块重构、滤波边界、表格重采样和分布式任务行为的验证。",
+      "sections": []
+    },
+    "skills/dask/references/schedulers.md": {
+      "overview": "对照单机线程、进程和分布式调度器的执行方式，解释资源需求、序列化和调试方面的取舍。",
+      "sections": []
+    },
+    "skills/database-lookup/SKILL.md": {
+      "overview": "根据明确定义的问题检索公开数据库，记录查询条件、分页情况和数据来源，形成可复核的结果集。",
+      "sections": []
+    },
+    "skills/datalad/SKILL.md": {
+      "overview": "用 DataLad 和 git-annex 管理科研数据版本，按需获取文件内容，并保存计算输入与产出之间的来源记录。",
+      "sections": []
+    },
+    "skills/datalad/references/data-access.md": {
+      "overview": "说明怎样发现和取得 DataLad 数据集，并区分本地已有的文件内容与指向远端内容的记录。",
+      "sections": []
+    },
+    "skills/datalad/references/provenance.md": {
+      "overview": "用数据集布局和运行记录说明如何从计算产物追溯输入、处理过程与依赖。",
+      "sections": []
+    },
+    "skills/datalad/references/publishing.md": {
+      "overview": "说明 DataLad 如何分别发布 Git 历史和大文件内容，并管理关联仓库与 RIA 存储。",
+      "sections": []
+    },
+    "skills/datamol/SKILL.md": {
+      "overview": "解析并规范化分子记录，生成描述符、指纹和骨架分组，用于探索化合物集合的结构差异。",
+      "sections": []
+    },
+    "skills/deepchem/SKILL.md": {
+      "overview": "将分子记录转换为模型特征，训练分子性质预测模型，并在明确划分的留出数据上评估性能。",
+      "sections": []
+    },
+    "skills/deepspot-m/SKILL.md": {
+      "overview": "从苏木精－伊红染色组织图像预测空间基因表达，输出关联切片坐标的图块与基因矩阵。",
+      "sections": []
+    },
+    "skills/deeptools/SKILL.md": {
+      "overview": "将测序比对结果转为基因组覆盖度轨道，并生成样本质控摘要、选定区域的信号曲线和热图。",
+      "sections": []
+    },
+    "skills/depmap/SKILL.md": {
+      "overview": "整合指定版本的 DepMap 癌症模型注释、基因依赖性和药物敏感性，比较不同队列的关联模式。",
+      "sections": []
+    },
+    "skills/dhdna-profiler/SKILL.md": {
+      "overview": "以 DHDNA 探索性量表标注给定文本的推理与写作模式，用原文片段和解释支持每项判断。",
+      "sections": []
+    },
+    "skills/diffdock/SKILL.md": {
+      "overview": "为给定蛋白质和小分子预测候选结合构象，并提供每个构象的模型置信分数供结构审阅。",
+      "sections": []
+    },
+    "skills/dnanexus-integration/SKILL.md": {
+      "overview": "在 DNAnexus 上组织基因组计算项目、管理文件和工作流，并保留作业状态及输出来源记录。",
+      "sections": []
+    },
+    "skills/etetoolkit/SKILL.md": {
+      "overview": "读取已有系统发育树，比较拓扑、添加分类注释并输出可交互视图或出版用图。",
+      "sections": []
+    },
+    "skills/exa-search/SKILL.md": {
+      "overview": "检索科学与技术网页，按来源提取可访问的页面或 PDF 文本，并保留对应链接。",
+      "sections": []
+    },
+    "skills/experimental-design/SKILL.md": {
+      "overview": "在采集数据前明确实验单位、因素与对照，给出随机分配表和与研究问题相符的设计方案。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/SKILL.md": {
+      "overview": "对本地支持的数据格式做有范围限制的探索分析，汇总缺失、异常值、数据泄漏线索及变换敏感性。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/assets/report_template.md": {
+      "overview": "以分析范围、抽样结构、数据字典和脱敏清单为骨架，记录探索性分析的结论与局限。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/references/bioinformatics_genomics_formats.md": {
+      "overview": "说明 FASTA、FASTQ 可提取的汇总信息，并区分比对和变异文件所需的专用读取器。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/references/chemistry_molecular_formats.md": {
+      "overview": "介绍分子坐标、化学结构和轨迹文件的字段，提示选择格式专用工具时应核对的内容。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/references/general_scientific_formats.md": {
+      "overview": "说明表格及数组容器的读取范围，并讨论分隔符、字段类型和抽样方式对探索分析的影响。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/references/microscopy_imaging_formats.md": {
+      "overview": "列出 PNG、JPEG、TIFF 可检查的图像元数据，并解释尺寸和通道信息的解读边界。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/references/proteomics_metabolomics_formats.md": {
+      "overview": "区分质谱原始数据、鉴定结果与矩形结果表，说明各类文件适合何种初步检查。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/references/spectroscopy_analytical_formats.md": {
+      "overview": "对照质谱、核磁和光谱文件格式，说明通用数组或表格检查器适用的数据表示。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/__init__.py": {
+      "overview": "将本地探索性数据分析工具组织为可导入的 Python 包。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/_capabilities.py": {
+      "overview": "登记可识别的数据格式及适用检查器，并核对文件签名和压缩数组容器结构。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/_common.py": {
+      "overview": "统一检查本地文件路径、读取上限和数值参数，让各探索分析脚本使用一致的输入规则。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/_structured.py": {
+      "overview": "检查 JSON、NumPy 和 HDF5 文件的结构、数据类型与形状，并对支持的数组限量抽样。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/_tabular.py": {
+      "overview": "扫描表格的缺失值和数值分布，利用有限样本计算分位数与敏感性统计。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/capability_manifest.py": {
+      "overview": "输出工具支持的格式清单，也可为一组本地文件生成隐藏标识信息的检查清单。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/distribution_sensitivity.py": {
+      "overview": "对表格数值列计算变换前后的分布及异常值敏感性，供比较统计结论是否稳定。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/eda_analyzer.py": {
+      "overview": "按本地文件格式选择检查器，将汇总结果和读取范围整理成 JSON 或 Markdown 报告。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/image_inspector.py": {
+      "overview": "只读取 PNG、JPEG 和 TIFF 的图像元数据，汇报尺寸等特征并限制检查规模。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/missingness_leakage_audit.py": {
+      "overview": "审核 CSV 或 TSV 中的缺失模式、分组结构以及数据划分之间可能存在的信息泄漏。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/report_scaffold.py": {
+      "overview": "根据分析范围和脱敏规则生成 Markdown 报告骨架，供记录测量背景、发现与局限。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/sequence_inspector.py": {
+      "overview": "在限定的读取范围内汇总 FASTA 或 FASTQ 记录，不输出样本标识或序列原文。",
+      "sections": []
+    },
+    "skills/exploratory-data-analysis/scripts/tabular_profile.py": {
+      "overview": "为 CSV 和 TSV 生成列级概况，汇报字段结构、缺失情况及抽样统计量。",
+      "sections": []
+    },
+    "skills/fictiv/SKILL.md": {
+      "overview": "将科研零件的 CAD 文件与制造要求整理为 Fictiv 报价，并记录可制造性反馈、交期和订单状态。",
+      "sections": []
+    },
+    "skills/flowio/SKILL.md": {
+      "overview": "读取 FCS 流式细胞数据文件，提取通道元数据和事件数组，并支持导出表格或重新写入 FCS 3.1。",
+      "sections": []
+    },
+    "skills/flowio/references/api_reference.md": {
+      "overview": "列出 FlowIO 的公开读取和写入接口、参数含义及各版本 FCS 文件的支持范围。",
+      "sections": []
+    },
+    "skills/flowio/references/fcs_semantics.md": {
+      "overview": "解释 FCS 文件分段、通道标签和参数编号，并区分编码事件值与按元数据缩放后的值。",
+      "sections": []
+    },
+    "skills/flowio/references/sources.md": {
+      "overview": "汇集 FlowIO 版本、FCS 标准及数组行为的官方出处，供核对流式细胞数据的解释。",
+      "sections": []
+    },
+    "skills/flowio/references/troubleshooting.md": {
+      "overview": "根据读取器的具体错误区分多数据集、数据段偏移和文件异常等情形。",
+      "sections": []
+    },
+    "skills/flowio/references/workflows.md": {
+      "overview": "展示如何从 FCS 文件清点元数据、读取原始或缩放事件值，并导出表格。",
+      "sections": []
+    },
+    "skills/flowio/scripts/inspect_fcs.py": {
+      "overview": "检查本地 FCS 文件，按数据集列出通道类型、事件数量和有限数值的描述统计。",
+      "sections": []
+    },
+    "skills/flowkit/SKILL.md": {
+      "overview": "分析流式细胞数据并复现分层门控，输出各细胞群的计数、占比和荧光摘要。",
+      "sections": []
+    },
+    "skills/fluidsim/SKILL.md": {
+      "overview": "根据流动方程、边界条件和计算预算配置 FluidSim 仿真，并检查输出中的频谱和守恒量。",
+      "sections": []
+    },
+    "skills/fluidsim/references/advanced_features.md": {
+      "overview": "解释外力归一化、算子数组的归属以及 MPI 并行和扩展模块之间的关系。",
+      "sections": []
+    },
+    "skills/fluidsim/references/installation.md": {
+      "overview": "对照串行与分布式傅里叶变换后端，说明 FluidSim 的 Python 版本和原生库要求。",
+      "sections": []
+    },
+    "skills/fluidsim/references/output_analysis.md": {
+      "overview": "说明如何读取物理状态、空间平均和频谱输出，并用这些诊断量评估模拟结果。",
+      "sections": []
+    },
+    "skills/fluidsim/references/parameters.md": {
+      "overview": "以各求解器的默认参数为依据，梳理网格算子、时间推进和初始场的配置约束。",
+      "sections": []
+    },
+    "skills/fluidsim/references/simulation_workflow.md": {
+      "overview": "从科学问题和资源预算出发，说明如何用小规模试算核对输出及重启行为。",
+      "sections": []
+    },
+    "skills/fluidsim/references/solvers.md": {
+      "overview": "按物理模型、几何与维度整理求解器，并指出选择注册项前需要核对的模型假设。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/__init__.py": {
+      "overview": "将 FluidSim 的本地资源估算、配置检查与输出审阅工具组织为 Python 包。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/_common.py": {
+      "overview": "为 FluidSim 规划脚本提供数值边界、字段、路径及 JSON 文件的统一检查。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/_profiles.py": {
+      "overview": "记录 FluidSim 0.9 内置笛卡尔求解器支持的外力、初始条件、状态场和输出种类。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/_schema.py": {
+      "overview": "校验模拟方案的参数结构与物理约束，并提供示例配置及其规范化表示。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/budget_summary.py": {
+      "overview": "汇总标量和频谱诊断记录，在限定的数据范围内计算模拟输出的统计量。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/grid_resource_estimator.py": {
+      "overview": "根据网格规模和计划输出估算内存与磁盘空间，便于在试算前核对资源预算。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/output_inventory.py": {
+      "overview": "盘点模拟输出文件，按需读取 HDF5 或 netCDF4 对象的形状和属性。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/restart_compatibility.py": {
+      "overview": "比对重启状态文件的元数据、来源记录和目标配置，报告网格或状态场的不一致。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/simulation_dry_run.py": {
+      "overview": "将模拟配置转成可审阅的运行方案与启动脚本，生成阶段只做规划。",
+      "sections": []
+    },
+    "skills/fluidsim/scripts/solver_config_validator.py": {
+      "overview": "按 FluidSim 0.9 的求解器规则检查 JSON 模拟方案，指出参数和运行范围问题。",
+      "sections": []
+    },
+    "skills/folklore-variant-evidence/SKILL.md": {
+      "overview": "检索 ClinGen 的基因与疾病关联证据，或为单个受支持的人类 GRCh38 胚系变异整理公开记录和文献来源。",
+      "sections": []
+    },
+    "skills/folklore-variant-evidence/references/mcp-contract.md": {
+      "overview": "说明公开变异证据与文献查询的返回结构，区分变异记录、论文详情和基因与疾病间的证据。",
+      "sections": []
+    },
+    "skills/generate-image/SKILL.md": {
+      "overview": "依据文字描述或参考图，通过 OpenRouter 生成、编辑或合成插图。",
+      "sections": []
+    },
+    "skills/geniml/SKILL.md": {
+      "overview": "检查 BED 区间、参考区间全集和分词器的兼容性，为 Geniml 区间表示学习准备可复核的运行计划。",
+      "sections": []
+    },
+    "skills/genomic-coordinates/SKILL.md": {
+      "overview": "转换 BED、GTF、VCF 等格式中的基因组坐标，检查参考组装和染色体名称，并比较简单变异的规范表示。",
+      "sections": []
+    },
+    "skills/genomic-intelligence/SKILL.md": {
+      "overview": "使用托管模型读取参考基因组片段，给出基因结构、调控特征或表达水平的计算预测。",
+      "sections": []
+    },
+    "skills/geomaster/SKILL.md": {
+      "overview": "结合卫星影像、栅格和矢量边界，完成地球观测数据的空间对齐、时序比较与区域统计。",
+      "sections": []
+    },
+    "skills/geopandas/SKILL.md": {
+      "overview": "使用 GeoPandas 读写和变换矢量地理数据，检查几何形状并执行空间连接和测量。",
+      "sections": []
+    },
+    "skills/geopandas/references/crs-management.md": {
+      "overview": "区分为数据指定坐标参考系与实际重投影，解释坐标轴次序和单位对距离、面积计算的影响。",
+      "sections": []
+    },
+    "skills/geopandas/references/data-io.md": {
+      "overview": "说明矢量文件、GeoParquet 与 PostGIS 的读写差异，以及过滤精度、多几何列和元数据的处理。",
+      "sections": []
+    },
+    "skills/geopandas/references/data-structures.md": {
+      "overview": "解释几何列的选择与索引对齐，并区分缺失、空几何和无效几何对记录身份的影响。",
+      "sections": []
+    },
+    "skills/geopandas/references/geometric-operations.md": {
+      "overview": "说明平面几何运算中的有效性、精度网格与合并算法，以及几何修复可能带来的类型变化。",
+      "sections": []
+    },
+    "skills/geopandas/references/spatial-analysis.md": {
+      "overview": "对比分区叠加、裁剪、融合和空间连接，说明如何核对空间操作造成的记录拆分、重复与合并。",
+      "sections": []
+    },
+    "skills/geopandas/references/visualization.md": {
+      "overview": "说明静态与交互式地图中分级设色、缺失值、图例和敏感位置会怎样影响展示。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/_common.py": {
+      "overview": "为 GeoPandas 工具统一校验本地输入输出路径、数值范围和资源上限，并生成简化报告。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/crs_reprojection_plan.py": {
+      "overview": "比较源与目标坐标参考系及候选基准转换，生成写明单位、适用范围和限制的重投影计划。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/export_plan.py": {
+      "overview": "根据几何列、输出格式和隐私条件列出导出计划，提示传统矢量格式与 GeoParquet 的差异。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/geometry_validity_report.py": {
+      "overview": "审核本地几何的有效性，比较拟议修复前后的类型与数量，并可回读核对新生成的文件。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/sensitive_coordinates_checklist.py": {
+      "overview": "根据拟发布的位置数据用途生成隐私审查清单，列出空间泛化和披露风险的核对项。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/spatial_join_audit.py": {
+      "overview": "对范围受限的本地数据执行空间连接，仅汇总匹配次数与一对多等连接基数。",
+      "sections": []
+    },
+    "skills/geopandas/scripts/vector_inventory.py": {
+      "overview": "从本地矢量数据集提取图层和字段等元数据，生成不披露原始地理要素的清单。",
+      "sections": []
+    },
+    "skills/get-available-resources/SKILL.md": {
+      "overview": "读取主机、容器与调度器报告的资源限制，生成脱敏的 JSON 快照并估算可用并发度。",
+      "sections": []
+    },
+    "skills/get-available-resources/references/resource_semantics.md": {
+      "overview": "区分主机可见资源和进程实际可用配额，解释 CPU 亲和性和容器限制对并行度的影响。",
+      "sections": []
+    },
+    "skills/get-available-resources/references/snapshot_schema.md": {
+      "overview": "定义资源快照中的处理器、内存、磁盘及加速器字段，作为快照验证与比较的依据。",
+      "sections": []
+    },
+    "skills/get-available-resources/references/sources.md": {
+      "overview": "按操作系统、容器、调度器和加速器列出探测依据及对应的官方文档。",
+      "sections": []
+    },
+    "skills/get-available-resources/scripts/_common.py": {
+      "overview": "为资源工具提供共用的 JSON 读写、输出路径检查、数值边界和错误报告逻辑。",
+      "sections": []
+    },
+    "skills/get-available-resources/scripts/accelerator_diagnostics.py": {
+      "overview": "根据可见的加速器和平台生成只读诊断计划，供读者审阅拟进行的检查。",
+      "sections": []
+    },
+    "skills/get-available-resources/scripts/detect_resources.py": {
+      "overview": "汇总处理器、内存、存储与加速器的可见资源，并记录采集依据和不确定项。",
+      "sections": []
+    },
+    "skills/get-available-resources/scripts/plan_workload.py": {
+      "overview": "从经过验证的资源快照推算保守的并行工作进程数和内存预算。",
+      "sections": []
+    },
+    "skills/get-available-resources/scripts/snapshot_tools.py": {
+      "overview": "校验快照字段，并按可重复的规则比较两份资源快照的配置差异。",
+      "sections": []
+    },
+    "skills/gget/SKILL.md": {
+      "overview": "通过统一接口查询基因、转录本、组织表达和结构记录，适合围绕少量生物学标识符检索公开资料。",
+      "sections": []
+    },
+    "skills/gtars/SKILL.md": {
+      "overview": "对基因组区间集合计算交集、重叠数、共识区间和覆盖度，并保存坐标约定。",
+      "sections": []
+    },
+    "skills/gtars/references/cli.md": {
+      "overview": "对照已审查版本列出 Gtars 命令行工具支持的区间重叠查询、索引与信号轨道操作。",
+      "sections": []
+    },
+    "skills/gtars/references/coverage.md": {
+      "overview": "区分区间覆盖与信号轨道的含义，并说明输入排序、染色体长度和 bigWig 输出检查。",
+      "sections": []
+    },
+    "skills/gtars/references/overlap.md": {
+      "overview": "用半开区间解释有方向的记录匹配、按碱基计算的集合运算及多个集合的共识。",
+      "sections": []
+    },
+    "skills/gtars/references/python-api.md": {
+      "overview": "列出 Gtars 的 Python 接口，说明单个区间、区间集和文件读入后的对象表示。",
+      "sections": []
+    },
+    "skills/gtars/references/refget.md": {
+      "overview": "解释 refget 序列摘要、序列集合与本地存储的关系，以及仅访问元数据时能核对的内容。",
+      "sections": []
+    },
+    "skills/gtars/references/tokenizers.md": {
+      "overview": "说明如何依据有固定顺序的参考区间集编码片段，以及参考集合变化如何影响标记编号。",
+      "sections": []
+    },
+    "skills/gtars/scripts/__init__.py": {
+      "overview": "将本地 Gtars 辅助工具目录标识为 Python 包，并说明其无需额外依赖。",
+      "sections": []
+    },
+    "skills/gtars/scripts/_common.py": {
+      "overview": "为区间工具统一处理本地路径、读取上限、哈希校验和标识符前缀冲突。",
+      "sections": []
+    },
+    "skills/gtars/scripts/artifact_inspector.py": {
+      "overview": "从文件前缀、元数据和校验和辨认本地 Gtars 产物，记录其格式及内容摘要。",
+      "sections": []
+    },
+    "skills/gtars/scripts/bed_validator.py": {
+      "overview": "逐条检查本地 BED 区间的字段、坐标及排序，输出可供复查的异常记录。",
+      "sections": []
+    },
+    "skills/gtars/scripts/coverage_preflight.py": {
+      "overview": "在生成覆盖轨道前核对区间数据与染色体长度，报告可能妨碍生成 bigWig 的输入问题。",
+      "sections": []
+    },
+    "skills/gtars/scripts/execution_plan.py": {
+      "overview": "根据输入范围和输出路径生成本地重叠或覆盖分析计划，列明拟处理的文件。",
+      "sections": []
+    },
+    "skills/gtars/scripts/refget_digest_plan.py": {
+      "overview": "用本地 FASTA 与 refget 元数据核对序列摘要，标明记录与计算结果是否一致。",
+      "sections": []
+    },
+    "skills/gtars/scripts/tokenizer_manifest.py": {
+      "overview": "比对标记器清单和实际参考区间集，检查标识映射与集合是否相符。",
+      "sections": []
+    },
+    "skills/histolab/SKILL.md": {
+      "overview": "从全切片组织图像生成组织掩膜，按网格、随机或评分规则抽取图块并处理染色差异。",
+      "sections": []
+    },
+    "skills/histolab/references/core_capabilities.md": {
+      "overview": "将整张切片读取、组织识别、切块、染色归一化和空间坐标对应到 Histolab 的公开接口。",
+      "sections": []
+    },
+    "skills/histolab/references/filters_preprocessing.md": {
+      "overview": "解释图像滤镜组合中的类型转换，并说明组织过滤、染色通道和归一化各处理什么信息。",
+      "sections": []
+    },
+    "skills/histolab/references/slide_management.md": {
+      "overview": "说明怎样核对多分辨率切片的尺寸、像素尺度和元数据，并按坐标提取对应区域。",
+      "sections": []
+    },
+    "skills/histolab/references/tile_extraction.md": {
+      "overview": "比较随机、网格和按评分取块的方法，说明评分、导出表和多层切块坐标的含义。",
+      "sections": []
+    },
+    "skills/histolab/references/tissue_masks.md": {
+      "overview": "介绍组织区域掩膜、自定义过滤器及标记笔排除，并说明矩形区域使用的坐标系。",
+      "sections": []
+    },
+    "skills/histolab/references/typical_workflows.md": {
+      "overview": "用本地切片案例说明批量取块、自定义组织检测及可选染色归一化之间的衔接。",
+      "sections": []
+    },
+    "skills/histolab/references/visualization.md": {
+      "overview": "示范切片预览、掩膜叠加、切块拼图及评分图，并说明如何保持掩膜与底图对齐。",
+      "sections": []
+    },
+    "skills/hugging-science/SKILL.md": {
+      "overview": "从 Hugging Science 目录筛选科研数据集、模型和演示，按研究问题比较候选资源。",
+      "sections": []
+    },
+    "skills/hypogenic/SKILL.md": {
+      "overview": "围绕带标签的文本数据，规划和审查 HypoGeniC 或 HypoRefine 的假设生成与留出集预测评估。",
+      "sections": []
+    },
+    "skills/hypothesis-generation/SKILL.md": {
+      "overview": "把观察结果整理成可检验的科学问题、相互竞争的假设、判别性预测和预注册分析计划。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/SKILL.md": {
+      "overview": "从 NCI Imaging Data Commons 检索公开癌症影像及 DICOM 元数据，构建带许可和引文信息的数据清单。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/bigquery_guide.md": {
+      "overview": "梳理 IDC 在 BigQuery 中的公开表与数据结构，并提供带适用条件的影像元数据查询示例。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/cli_guide.md": {
+      "overview": "说明 idc-index 的命令行下载功能，以及按给定标识获取 DICOM 数据时可选择的参数。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/clinical_data_guide.md": {
+      "overview": "介绍如何发现影像集合附带的临床表，并理解人口学、诊断、分期等资料的组织方式。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/cloud_storage_guide.md": {
+      "overview": "说明 IDC 的 DICOM 文件在 Google Cloud Storage 与 AWS S3 镜像中的分桶和路径组织。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/dicomweb_guide.md": {
+      "overview": "比较 IDC 公共代理与 Google Healthcare DICOMweb 接口的认证要求及数据覆盖范围。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/digital_pathology_guide.md": {
+      "overview": "介绍如何在显微影像索引中查找病理切片，并关联其标本元数据和显微注释。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/index_tables_guide.md": {
+      "overview": "说明如何发现 IDC 索引表的模式，通过 SQL 或数据框访问记录，并核对跨表连接字段。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/licensing_and_citation.md": {
+      "overview": "说明按影像集合查证许可与生成数据引用的方式，帮助保留复用所需的署名依据。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/mcp_guide.md": {
+      "overview": "概述 IDC 托管 MCP 服务可用的发现与元数据工具，并解释其与本地下载工具的分工。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/parquet_access_guide.md": {
+      "overview": "介绍如何直接查询公共 Parquet 版本的 IDC 元数据表，说明文件位置、版本及读取方式。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/rest_api_guide.md": {
+      "overview": "说明 IDC REST 接口的版本、发现与队列查询功能，并列出请求筛选和响应校验约定。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/sql_patterns.md": {
+      "overview": "汇集按影像集合汇总、枚举筛选取值及查找源影像对应标注和分割结果的 SQL 模式。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/references/use_cases.md": {
+      "overview": "用筛选肺部 CT、比较扫描设备和在线查看序列等案例说明影像元数据的实际用法。",
+      "sections": []
+    },
+    "skills/imaging-data-commons/scripts/check_version.py": {
+      "overview": "比较本地 idc-index 及技能版本和可用更新，输出最低版本检查结果与更新提示。",
+      "sections": []
+    },
+    "skills/infographics/SKILL.md": {
+      "overview": "将给定数据或经核实的来源整理成时间线、比较图等信息图，并检查图稿的可读性。",
+      "sections": []
+    },
+    "skills/iso-standards-readiness/SKILL.md": {
+      "overview": "按 ISO 医疗器械和实验室标准整理受控文件、实施记录及负责人，输出可追溯的待审证据清单。",
+      "sections": []
+    },
+    "skills/lab-hardware-cad/SKILL.md": {
+      "overview": "将实验装置的接口尺寸转为参数化 CAD 模型，导出供工程审查的 STEP、STL 或 DXF 文件。",
+      "sections": []
+    },
+    "skills/labarchive-integration/SKILL.md": {
+      "overview": "连接 LabArchives 电子实验记录本或库存接口，按区域和权限读取记录、核对附件并检查本地归档容器。",
+      "sections": []
+    },
+    "skills/lamindb/SKILL.md": {
+      "overview": "使用 LaminDB 登记科研数据与模型，维护元数据模式、本体注释和数据产物的来源关系。",
+      "sections": []
+    },
+    "skills/latchbio-integration/SKILL.md": {
+      "overview": "在 Latch 上封装、注册和运行生物信息分析流程，管理任务依赖、云端数据与运行记录。",
+      "sections": []
+    },
+    "skills/latex-posters/SKILL.md": {
+      "overview": "用 LaTeX 将研究文字和图表排成多栏会议海报，并编译为可打印的 PDF。",
+      "sections": []
+    },
+    "skills/latex-posters/assets/baposter_template.tex": {
+      "overview": "提供 baposter 多栏海报源稿，通过内容框之间的相对位置安排研究图表和正文。",
+      "sections": []
+    },
+    "skills/latex-posters/assets/beamerposter_template.tex": {
+      "overview": "提供可调整颜色、字体与栏目宽度的 beamerposter 学术海报模板。",
+      "sections": []
+    },
+    "skills/latex-posters/assets/poster_quality_checklist.md": {
+      "overview": "列出编译前的内容核对、编译结果检查，以及打印或展示前的版面审阅项目。",
+      "sections": []
+    },
+    "skills/latex-posters/assets/tikzposter_template.tex": {
+      "overview": "提供 tikzposter 海报源稿，展示怎样为分栏内容块设置主题、配色和排版。",
+      "sections": []
+    },
+    "skills/latex-posters/references/README.md": {
+      "overview": "按模板选择、内容设计与编译检查组织参考文档，帮助读者定位海报制作中的具体问题。",
+      "sections": []
+    },
+    "skills/latex-posters/references/ai_graphics_for_posters.md": {
+      "overview": "解释生成式插图在海报中的适用范围，并列出合成概念图进入版面前的审阅事项。",
+      "sections": []
+    },
+    "skills/latex-posters/references/compilation_and_quality_control.md": {
+      "overview": "说明如何按模板调整海报版面，并核对输出 PDF 的页数、页面尺寸和字体嵌入。",
+      "sections": []
+    },
+    "skills/latex-posters/references/latex_poster_packages.md": {
+      "overview": "比较三种 LaTeX 海报宏包的版本、布局控制方式与典型使用场景。",
+      "sections": []
+    },
+    "skills/latex-posters/references/latex_poster_reference.md": {
+      "overview": "汇总科研海报的常见尺寸、宏包选型和版面结构，供制作前核对设计约束。",
+      "sections": []
+    },
+    "skills/latex-posters/references/poster_content_guide.md": {
+      "overview": "围绕数分钟的现场阅读时间，说明如何从论文中筛选核心结论、支撑图表和必要文字。",
+      "sections": []
+    },
+    "skills/latex-posters/references/poster_design_principles.md": {
+      "overview": "说明如何用视觉层级、留白、对齐和网格突出海报的主要结论。",
+      "sections": []
+    },
+    "skills/latex-posters/references/poster_layout_design.md": {
+      "overview": "比较分栏网格和阅读顺序，说明图文区块的位置如何影响观众浏览海报。",
+      "sections": []
+    },
+    "skills/latex-posters/references/poster_patterns_and_presentation.md": {
+      "overview": "整理常见海报叙事结构、无障碍设计和现场讲解方式，供展示前排练。",
+      "sections": []
+    },
+    "skills/latex-posters/scripts/generate_schematic.py": {
+      "overview": "校验示意图输出格式，并为后台的图像生成程序准备参数与所需环境。",
+      "sections": []
+    },
+    "skills/latex-posters/scripts/generate_schematic_ai.py": {
+      "overview": "按文字描述生成示意图，解析视觉评审给出的分数和意见，以决定是否需要再修改。",
+      "sections": []
+    },
+    "skills/latex-posters/scripts/review_poster.sh": {
+      "overview": "只读检查海报 PDF 的页数、尺寸和字体，并分别报告检查失败与检查工具缺失。",
+      "sections": []
+    },
+    "skills/liteparse/SKILL.md": {
+      "overview": "在本地解析 PDF、Office 文档或扫描图像，提取带页码与边界框的文本供定位和检索。",
+      "sections": []
+    },
+    "skills/liteparse/references/api_reference.md": {
+      "overview": "对照 LiteParse 的 Python、Node 和 Rust 接口，列出构造选项、解析及页面截图的行为。",
+      "sections": []
+    },
+    "skills/liteparse/references/choosing_a_parser.md": {
+      "overview": "按输入格式、版面保真度与输出需求比较解析工具，说明何时应目视核对复杂页面。",
+      "sections": []
+    },
+    "skills/liteparse/references/cli_reference.md": {
+      "overview": "说明 LiteParse 命令行的单文档解析、目录批处理和页面截图选项及其输出。",
+      "sections": []
+    },
+    "skills/liteparse/references/ocr_and_formats.md": {
+      "overview": "说明内置 OCR 的触发条件、语言数据、可选 HTTP 服务与输入文件转换要求。",
+      "sections": []
+    },
+    "skills/liteparse/references/output_formats.md": {
+      "overview": "对照文本、Markdown 和 JSON 输出，说明页面文字框及置信信息在各接口中的表示。",
+      "sections": []
+    },
+    "skills/liteparse/scripts/batch_parse_dir.py": {
+      "overview": "遍历目录中的文档逐个解析，将页级结果和文本框序列化并记录单个文件的失败。",
+      "sections": []
+    },
+    "skills/literature-review/SKILL.md": {
+      "overview": "规划系统性、范围性或叙述性文献综述，记录检索策略、筛选决定和论点所依据的文献。",
+      "sections": []
+    },
+    "skills/marine-carbonate-chemistry/SKILL.md": {
+      "overview": "使用 PyCO2SYS 根据海水碳酸盐体系的成对观测量，计算物种分布、碳酸盐矿物饱和度等指标。",
+      "sections": []
+    },
+    "skills/marine-carbonate-chemistry/references/chemistry-decisions.md": {
+      "overview": "说明碳酸解离常数、海水组成和测量标度如何影响海水碳酸盐计算及其不确定度。",
+      "sections": []
+    },
+    "skills/marine-carbonate-chemistry/references/input-and-results.md": {
+      "overview": "规定逐样本观测表的字段、唯一标识和单位，并解释结果表及随附记录。",
+      "sections": []
+    },
+    "skills/marine-carbonate-chemistry/scripts/solve_carbonate.py": {
+      "overview": "从成对的海水碳酸盐观测量推算系统状态，随结果保存所用常数与 PyCO2SYS 配置。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/SKILL.md": {
+      "overview": "用 Markdown 和 Mermaid 表达科研流程、实体关系或时间线，并检查图表在目标版本中的渲染。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/assets/examples/example-research-report.md": {
+      "overview": "用虚构的样本数量和日期示范质控报告的写法，包含流程、结果与解释范围。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/current-rendering.md": {
+      "overview": "记录 Mermaid 版本与运行环境的差异，说明怎样核对导出图像和无障碍文本。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/architecture.md": {
+      "overview": "用云端服务示例讲解架构图怎样对资源分组，并标明组件间的连接。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/block.md": {
+      "overview": "用客户端与应用服务的布局示例解释块图中的列、区域和间距。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/c4.md": {
+      "overview": "用网店及外部支付服务示范 C4 系统上下文图，并说明不同层级下的观察范围。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/class.md": {
+      "overview": "用支付处理示例展示类、接口与实现之间的关系，以及怎样标注成员。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/complex_examples.md": {
+      "overview": "以发布流程总览与灰度发布时序图为例，说明如何把复杂过程拆成相互对应的视图。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/er.md": {
+      "overview": "以团队、项目和任务的数据模型为例，说明实体关系图中的基数和关联。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/flowchart.md": {
+      "overview": "用功能开发的评审与返工路径演示流程图的分支、回路及子图用法。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/gantt.md": {
+      "overview": "以产品上市日程为例，说明甘特图如何表示阶段、任务依赖和决策里程碑。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/git_graph.md": {
+      "overview": "以短期功能分支合回主分支为例，说明 Git 图怎样表示提交、合并和发布标签。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/kanban.md": {
+      "overview": "给出按待办、进行中与评审等状态摆放任务卡的 Mermaid 看板示例。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/mindmap.md": {
+      "overview": "以平台工程为例，示范如何把基础设施和开发体验等主题组织成树状思维导图。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/packet.md": {
+      "overview": "用网络首部示例说明数据包图如何按位范围划分字段并标注字段名称。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/pie.md": {
+      "overview": "用工程团队的工时分配说明如何以饼图表示同一总量内各类别的占比。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/quadrant.md": {
+      "overview": "以投入和影响为两轴，示范如何用象限图比较工程事项的优先级。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/radar.md": {
+      "overview": "以团队能力评估为例，说明雷达图怎样在多个命名维度上比较不同系列。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/requirement.md": {
+      "overview": "以可用性要求为例，展示如何在需求图中关联设计组件以及待验证的追溯关系。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/sankey.md": {
+      "overview": "以云预算去向为例，示范如何把来源、目的地和分配金额画成桑基图。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/sequence.md": {
+      "overview": "用授权交互示例说明时序图如何呈现不同参与者的消息顺序和异常分支。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/state.md": {
+      "overview": "用订单履行示例说明状态图怎样表示下单、付款、交付及取消之间的转换。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/timeline.md": {
+      "overview": "用组织发展里程碑说明时间线图如何按时期和阶段排列事件。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/treemap.md": {
+      "overview": "以计算资源的费用构成为例，说明矩形树图如何用嵌套面积呈现分级占比。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/user_journey.md": {
+      "overview": "以新开发者入职为例，用用户旅程图记录各阶段的任务和体验评分。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/xy_chart.md": {
+      "overview": "用月度营收和运营成本示例展示在同一坐标系绘制折线与柱形的方法。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/diagrams/zenuml.md": {
+      "overview": "以登录交互为例，示范 ZenUML 如何表达调用者、嵌套调用及条件返回。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/markdown_style_guide.md": {
+      "overview": "说明如何组织 Markdown 文档的标题层次、元数据和导航，便于读者查找项目记录。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/references/mermaid_style_guide.md": {
+      "overview": "说明 Mermaid 图的节点命名、主题兼容和辅助文本写法，兼顾不同渲染环境。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/decision_record.md": {
+      "overview": "提供架构决策记录模板，留下决策背景、备选方案、取舍和预期后果。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/how_to_guide.md": {
+      "overview": "提供任务教程模板，从前提条件和操作步骤一直写到结果验证和故障处理。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/issue.md": {
+      "overview": "提供缺陷和功能需求的记录结构，帮助作者交代重现条件、影响和验收标准。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/kanban.md": {
+      "overview": "提供看板文档模板，用可视化栏目和卡片摘要记录任务状态及进度。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/presentation.md": {
+      "overview": "提供演示与简报的组织模板，安排听众须知、主题、主要论点和结尾行动。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/project_documentation.md": {
+      "overview": "提供项目说明文档骨架，用目录、快速入门和架构说明连接不同层次的读者需求。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/pull_request.md": {
+      "overview": "提供合并请求说明模板，记录变更动机、实现范围与测试证据以便复核。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/research_paper.md": {
+      "overview": "提供研究论文或技术分析的写作框架，把摘要、方法、结果与解释分开呈现。",
+      "sections": []
+    },
+    "skills/markdown-mermaid-writing/templates/status_report.md": {
+      "overview": "提供状态报告模板，汇总项目健康度、当前进展、风险和需要决策的事项。",
+      "sections": []
+    },
+    "skills/market-research-reports/SKILL.md": {
+      "overview": "根据客户、行业和竞争证据界定市场，解释市场规模估算的假设，并构建预测情景。",
+      "sections": []
+    },
+    "skills/markitdown/SKILL.md": {
+      "overview": "以 Microsoft MarkItDown 将多种本地文档和受支持的资源转换为 Markdown，供文本检索和分析。",
+      "sections": []
+    },
+    "skills/markitdown/references/api_reference.md": {
+      "overview": "汇总 MarkItDown 的转换入口、流元信息和结果字段，便于按输入类型选用接口。",
+      "sections": []
+    },
+    "skills/markitdown/references/cloud_and_ocr.md": {
+      "overview": "区分图像说明、OCR 插件和两种 Azure 提取服务，说明数据发送位置及结果核查方式。",
+      "sections": []
+    },
+    "skills/markitdown/references/file_formats.md": {
+      "overview": "按格式列出 MarkItDown 的内置转换器、可选依赖及其能够提取的内容。",
+      "sections": []
+    },
+    "skills/markitdown/references/mcp_and_plugins.md": {
+      "overview": "说明 MarkItDown 的 MCP 传输方式与插件加载机制，以及服务进程可访问的资源。",
+      "sections": []
+    },
+    "skills/markitdown/references/migration.md": {
+      "overview": "按发行版本梳理影响 MarkItDown 调用代码的接口变化、兼容性和迁移事项。",
+      "sections": []
+    },
+    "skills/markitdown/references/security.md": {
+      "overview": "从输入位置、解析器和外部服务梳理文档转换的数据暴露面及隐私保护措施。",
+      "sections": []
+    },
+    "skills/markitdown/references/workflows.md": {
+      "overview": "分别说明单文件、批量文档和论文集合转换，及如何为检索系统保留 Markdown 输出。",
+      "sections": []
+    },
+    "skills/markitdown/scripts/batch_convert.py": {
+      "overview": "按扩展名发现本地文件，逐个转换为 Markdown 并写出包含处理结果的清单。",
+      "sections": []
+    },
+    "skills/markitdown/scripts/convert_literature.py": {
+      "overview": "将本地 PDF 论文转为 Markdown，随正文保存来源文件摘要和推断的书目信息。",
+      "sections": []
+    },
+    "skills/markitdown/scripts/inspect_installation.py": {
+      "overview": "读取已安装软件包的版本与能力信息，在保持插件未加载的状态下生成安装报告。",
+      "sections": []
+    },
+    "skills/matchms/SKILL.md": {
+      "overview": "清洗串联质谱数据并统一元数据，计算谱图相似度，生成谱库匹配候选或相似度矩阵。",
+      "sections": []
+    },
+    "skills/matlab/SKILL.md": {
+      "overview": "审查 MATLAB 或 GNU Octave 数值项目的数组运算、数据文件、环境依赖及迁移计划。",
+      "sections": []
+    },
+    "skills/matplotlib/SKILL.md": {
+      "overview": "用 Matplotlib 将数值数据绘制为可精确控制坐标轴、色标和布局的图表，支持矢量与位图导出。",
+      "sections": []
+    },
+    "skills/matplotlib/references/api_reference.md": {
+      "overview": "汇集 Figure、Axes 和 pyplot 的主要接口，列出线型、标记和坐标轴的配置选项。",
+      "sections": []
+    },
+    "skills/matplotlib/references/common_issues.md": {
+      "overview": "按后端、交互刷新、布局和导出问题解释常见绘图故障，帮助定位显示效果与预期不符的原因。",
+      "sections": []
+    },
+    "skills/matplotlib/references/plot_types.md": {
+      "overview": "按折线、散点、直方图和其他常用图形说明坐标轴所需输入与不同数据表示的画法。",
+      "sections": []
+    },
+    "skills/matplotlib/references/styling_guide.md": {
+      "overview": "说明如何按数据尺度选配色图、统一多个面板的颜色范围，并为缺失值指定清晰的显示方式。",
+      "sections": []
+    },
+    "skills/matplotlib/scripts/plot_template.py": {
+      "overview": "从合成数据生成折线图、散点图、分布图和组合图等示例，并统一应用出版用样式。",
+      "sections": []
+    },
+    "skills/matplotlib/scripts/style_configurator.py": {
+      "overview": "生成绘图样式的预览图，列出可选预设，并将选定的配置保存为 Matplotlib 样式文件。",
+      "sections": []
+    },
+    "skills/medchem/SKILL.md": {
+      "overview": "按给定药物化学规则为化合物集合标注性质、结构警示与复杂度，保留每项筛选决定的依据。",
+      "sections": []
+    },
+    "skills/modal/SKILL.md": {
+      "overview": "使用 Modal 为按需运行的 Python 批任务、GPU 计算和模型服务配置依赖环境、资源与持久化输出。",
+      "sections": []
+    },
+    "skills/molecular-dynamics/SKILL.md": {
+      "overview": "利用 OpenMM 和 MDAnalysis 模拟分子运动，并从轨迹提取构象偏差、涨落和接触等统计量。",
+      "sections": []
+    },
+    "skills/molfeat/SKILL.md": {
+      "overview": "将小分子结构转成指纹、描述符或嵌入矩阵，并维持特征行与化合物标识符及标签的对应。",
+      "sections": []
+    },
+    "skills/ncats-arax/SKILL.md": {
+      "overview": "在 ARAX 生物医学知识图谱中查询有类型约束的一跳关系或两端已指定的两跳路径，并提取来源和文献。",
+      "sections": []
+    },
+    "skills/networkx/SKILL.md": {
+      "overview": "将边列表或邻接矩阵表示为 NetworkX 网络，计算路径、中心性或社群并导出图结构。",
+      "sections": []
+    },
+    "skills/networkx/references/algorithms.md": {
+      "overview": "说明最短路径、连通性等图算法要求的图类型，并解释边权的定义如何影响结果。",
+      "sections": []
+    },
+    "skills/networkx/references/generators.md": {
+      "overview": "列举经典图与随机图生成模型，说明如何根据拓扑假设选择生成器并解释模拟图。",
+      "sections": []
+    },
+    "skills/networkx/references/graph-basics.md": {
+      "overview": "对比有向图、无向图和多重图，说明节点、边、属性、视图及副本的基本行为。",
+      "sections": []
+    },
+    "skills/networkx/references/io.md": {
+      "overview": "对比邻接表、边表、GML 与 GraphML 的读写能力，说明往返转换时需要核对的属性。",
+      "sections": []
+    },
+    "skills/networkx/references/review.md": {
+      "overview": "记录 NetworkX 3.7 在合成图上验证的加权最短路、多重边、图视图和格式往返行为。",
+      "sections": []
+    },
+    "skills/networkx/references/visualization.md": {
+      "overview": "比较弹簧等布局和标签绘制方式，解释如何展示图结构，以及布局间距的解释限制。",
+      "sections": []
+    },
+    "skills/neurokit2/SKILL.md": {
+      "overview": "用 NeuroKit2 处理心电、呼吸和皮电等生理时序，提取事件和区间特征并检查多模态对齐。",
+      "sections": []
+    },
+    "skills/neurokit2/references/bio_module.md": {
+      "overview": "说明多模态生理信号处理输出的列结构，以及合并不同传感器记录前所需的时间同步证据。",
+      "sections": []
+    },
+    "skills/neurokit2/references/complexity.md": {
+      "overview": "对照熵、分形与递归定量分析的输入参数和返回结构，说明复杂度指标的选择与解释。",
+      "sections": []
+    },
+    "skills/neurokit2/references/ecg_cardiac.md": {
+      "overview": "说明心电记录的采样约定、R 峰识别与校正，以及不同方法给出的质量指标如何解读。",
+      "sections": []
+    },
+    "skills/neurokit2/references/eda.md": {
+      "overview": "解释皮肤电信号的基础与瞬时成分、响应检测，以及缺失区段和伪迹会怎样改变结果。",
+      "sections": []
+    },
+    "skills/neurokit2/references/eeg.md": {
+      "overview": "说明脑电频带功率、坏通道、重参考和微状态分析的关系，以及相应辅助工具的范围。",
+      "sections": []
+    },
+    "skills/neurokit2/references/emg.md": {
+      "overview": "说明肌电记录怎样得到振幅和激活区段，并交代采集条件、缺失和伪迹对结果的影响。",
+      "sections": []
+    },
+    "skills/neurokit2/references/eog.md": {
+      "overview": "对照眼电信号的方向、采样和伪迹，说明眨眼检测所得特征及可选依赖的作用。",
+      "sections": []
+    },
+    "skills/neurokit2/references/epochs_events.md": {
+      "overview": "解释事件在样本坐标中的表示，以及截取事件时间窗、处理边界和选择基线的约定。",
+      "sections": []
+    },
+    "skills/neurokit2/references/hrv.md": {
+      "overview": "说明心率变异性及呼吸性窦性心律不齐指标所需的间期、单位、记录时长与伪迹说明。",
+      "sections": []
+    },
+    "skills/neurokit2/references/ppg.md": {
+      "overview": "说明光电容积脉搏波的清理和脉搏峰检测，并解释采样条件及质量评分的含义。",
+      "sections": []
+    },
+    "skills/neurokit2/references/rsp.md": {
+      "overview": "说明呼吸信号的极性和峰谷如何影响呼吸率、幅度、相位及其变异性的计算。",
+      "sections": []
+    },
+    "skills/neurokit2/references/signal_processing.md": {
+      "overview": "从采样率、时间轴和缺失模式出发，说明滤波、重采样等通用处理需要满足的条件。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/_common.py": {
+      "overview": "为生理信号脚本统一限制本地输入输出、校验 JSON 和路径，并防止意外访问范围之外的文件。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/ecg_hrv_pipeline.py": {
+      "overview": "处理有限长度的心电记录，汇总伪迹与心搏信息，并根据记录时长选择可报告的变异性指标。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/eda_pipeline.py": {
+      "overview": "对皮肤电信号执行明确指定的清理和分解，输出皮肤电响应及相应的汇总统计。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/generate_synthetic.py": {
+      "overview": "生成可复现的合成生理信号 CSV 和示例事件，供离线演示和测试使用。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/inspect_signal.py": {
+      "overview": "检查生理信号 CSV 的列结构、单位和汇总统计，避免在诊断输出中披露逐行测量值。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/plan_epochs.py": {
+      "overview": "将事件时间和窗口边界换算为精确的采样点位置，预先检查分段长度和边界情况。",
+      "sections": []
+    },
+    "skills/neurokit2/scripts/validate_multimodal.py": {
+      "overview": "按清单核查多路信号的数据字段、采样时钟和时间对齐条件，汇总不一致之处。",
+      "sections": []
+    },
+    "skills/neuropixels-analysis/SKILL.md": {
+      "overview": "用 SpikeInterface 处理 Neuropixels 胞外记录，评估电极漂移、分选尖峰并整理神经单元的质量指标。",
+      "sections": []
+    },
+    "skills/nextflow/SKILL.md": {
+      "overview": "使用 Nextflow DSL2 或 nf-core 构建和运行模块化分析流程，管理样本表、执行环境和任务恢复。",
+      "sections": []
+    },
+    "skills/nmrglue/SKILL.md": {
+      "overview": "将已校准的一维复数核磁共振自由感应衰减信号处理为相位校正后的谱图、候选峰和指定区域的带符号积分。",
+      "sections": []
+    },
+    "skills/nmrglue/assets/processing.json": {
+      "overview": "提供一维核磁示例的频轴校准、相位、零填充和积分区间配置。",
+      "sections": []
+    },
+    "skills/nmrglue/references/acquisition-and-validation.md": {
+      "overview": "说明如何用采集证据核对复数信号、频率方向和积分结果，并界定 NMRPipe 输入范围。",
+      "sections": []
+    },
+    "skills/nmrglue/scripts/process_1d.py": {
+      "overview": "依据给定校准参数处理一维复数自由感应衰减信号，生成频谱、峰候选和带符号积分。",
+      "sections": []
+    },
+    "skills/nwb-conversion/SKILL.md": {
+      "overview": "将单通道双光子成像和带时间戳的行为位置记录写入 NWB 文件，并核对元数据、时间轴和读回的样本。",
+      "sections": []
+    },
+    "skills/nwb-conversion/assets/session-template.json": {
+      "overview": "提供完全合成的会话元数据示例，用于辨认平面成像和位置记录转换所需字段。",
+      "sections": []
+    },
+    "skills/nwb-conversion/references/input-contract.md": {
+      "overview": "说明影像与位置数据必须提供的字段和时钟证据，以及如何记录单位、时间戳和会话起点。",
+      "sections": []
+    },
+    "skills/nwb-conversion/references/upstream-review.md": {
+      "overview": "记录使用真实库核验 TIFF 与位置数据转换、时间对齐、模式校验和回读的范围及版本限制。",
+      "sections": []
+    },
+    "skills/nwb-conversion/scripts/convert_session.py": {
+      "overview": "将平面 TIFF 影像和带时间戳的位置表写成 NWB，随后核验文件模式、时间轴与采集元数据。",
+      "sections": []
+    },
+    "skills/omero-integration/SKILL.md": {
+      "overview": "按项目或用户组清点 OMERO 显微成像记录，导出元数据、标注和感兴趣区域，并规划数据转移。",
+      "sections": []
+    },
+    "skills/omero-integration/references/advanced.md": {
+      "overview": "说明 OMERO 跨用户组访问、原始文件集和所有权变更涉及的数据范围与权限。",
+      "sections": []
+    },
+    "skills/omero-integration/references/connection.md": {
+      "overview": "整理 OMERO 客户端兼容性、连接配置与会话方式，说明如何判断传输安全状态。",
+      "sections": []
+    },
+    "skills/omero-integration/references/data_access.md": {
+      "overview": "沿项目、数据集与图像层级说明对象定位、分页读取和进出服务器的数据范围。",
+      "sections": []
+    },
+    "skills/omero-integration/references/image_processing.md": {
+      "overview": "区分显微图像原始像素平面、分块数据、渲染图和衍生图像，说明维度与标定信息。",
+      "sections": []
+    },
+    "skills/omero-integration/references/metadata.md": {
+      "overview": "按 OMERO 注释类型和命名空间说明如何读取、整理元数据，并控制导出内容。",
+      "sections": []
+    },
+    "skills/omero-integration/references/rois.md": {
+      "overview": "说明 OMERO 感兴趣区域的形状字段、颜色、图像坐标及强度测量之间的关系。",
+      "sections": []
+    },
+    "skills/omero-integration/references/scripts.md": {
+      "overview": "区分本地客户端助手和服务器脚本，说明清点、标注导出与传输规划各自处理的对象。",
+      "sections": []
+    },
+    "skills/omero-integration/references/sources.md": {
+      "overview": "记录 OMERO 客户端、服务器与表格接口的版本依据，并列出支持兼容性判断的官方资料。",
+      "sections": []
+    },
+    "skills/omero-integration/references/tables.md": {
+      "overview": "介绍 OMERO 分析表的列类型、分页查询、对象关联及并发访问时的生命周期。",
+      "sections": []
+    },
+    "skills/omero-integration/scripts/export_image_metadata.py": {
+      "overview": "按指定图像标识符导出有数量上限的 OMERO 标注和感兴趣区域几何信息。",
+      "sections": []
+    },
+    "skills/omero-integration/scripts/inventory.py": {
+      "overview": "按对象类型和用户组范围分页清点 OMERO 记录，输出只读的对象清单。",
+      "sections": []
+    },
+    "skills/omero-integration/scripts/omero_common.py": {
+      "overview": "为 OMERO 助手统一校验连接参数、限制返回记录数，并检查本地输出路径。",
+      "sections": []
+    },
+    "skills/omero-integration/scripts/plan_transfer.py": {
+      "overview": "预先检查本地文件、目标对象和路径冲突，形成限定范围的 OMERO 导入或导出计划。",
+      "sections": []
+    },
+    "skills/omero-integration/scripts/validate_config.py": {
+      "overview": "在本地核验 OMERO 主机、端口及认证配置的完整性，生成可读的配置摘要。",
+      "sections": []
+    },
+    "skills/onekgpd/SKILL.md": {
+      "overview": "在千人基因组计划的 GRCh38 队列中查询指定区域的变异、携带者和等位基因频率。",
+      "sections": []
+    },
+    "skills/ontology-term-resolution/SKILL.md": {
+      "overview": "将科学数据中的自由文本标签匹配到本体术语标识符，核验现有 CURIE，并保留歧义项。",
+      "sections": []
+    },
+    "skills/open-notebook/SKILL.md": {
+      "overview": "把论文、网页、音视频和研究笔记组织到自托管的 Open Notebook 中，支持检索与附来源的问答。",
+      "sections": []
+    },
+    "skills/openpiv/SKILL.md": {
+      "overview": "根据粒子图像对、帧间隔和空间标定估计二维流速场，并为异常向量保留质量标记。",
+      "sections": []
+    },
+    "skills/openpiv/references/advanced_algorithms.md": {
+      "overview": "比较粒子图像测速中的互相关和亚像素峰值拟合，并说明多遍窗口变形的设置。",
+      "sections": []
+    },
+    "skills/openpiv/scripts/__init__.py": {
+      "overview": "将 OpenPIV 技能自带的处理脚本声明为 Python 包，供同目录模块导入。",
+      "sections": []
+    },
+    "skills/openpiv/scripts/analyze.py": {
+      "overview": "从保存的速度场计算速度大小、涡量、应变和统计量，并可绘制矢量图。",
+      "sections": []
+    },
+    "skills/openpiv/scripts/run_example.py": {
+      "overview": "用 OpenPIV 随包的图像对跑通处理和后处理，检查示例流程能否完成。",
+      "sections": []
+    },
+    "skills/openpiv/scripts/runner.py": {
+      "overview": "将一对粒子图像处理为网格速度场，并保存后处理所需的标定和质量信息。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/SKILL.md": {
+      "overview": "比较科学 Python 计算在 CPU 和 NVIDIA GPU 上的结果及端到端耗时，定位计算或数据传输瓶颈。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/code_transformation_patterns.md": {
+      "overview": "用数组、数据框、自定义循环和图算法的前后对照，展示常见科学计算迁移到 GPU 的方法。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cucim.md": {
+      "overview": "说明在 GPU 上使用 cuCIM 与 CuPy 数组进行图像处理、颜色变换等操作的方式。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cudf.md": {
+      "overview": "比较兼容 pandas 的加速模式与原生 cuDF 接口，说明如何在 GPU 上筛选、连接和聚合表格。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cugraph.md": {
+      "overview": "对照 NetworkX 后端与原生 cuGraph 的用法，说明怎样在 GPU 上表示图并运行图算法。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cuml.md": {
+      "overview": "比较 cuML 的兼容加速模式与原生接口，说明如何处理 GPU 机器学习估计器的输入与输出。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cupy.md": {
+      "overview": "解释 CuPy 数组与 NumPy 和 SciPy 的对应关系，并示范主机与设备间的数据转换。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cuspatial.md": {
+      "overview": "介绍 GPU 空间索引、空间连接、距离和轨迹计算，并说明 cuSpatial 与 GeoPandas 的数据互通。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cuvs.md": {
+      "overview": "比较 cuVS 的精确和近似最近邻索引，帮助根据检索精度和数据规模选择搜索方法。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/cuxfilter.md": {
+      "overview": "介绍如何用 cuDF 数据构建 GPU 交互式仪表板，并在多张图之间联动筛选记录。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/decision_framework.md": {
+      "overview": "按数组、数据框、图、仿真或自定义内核等计算负载，比较可选 GPU 库及其适用边界。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/installation.md": {
+      "overview": "汇总各 GPU 库的环境依赖及安装选择，说明软件包需与所选 CUDA 版本匹配。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/kvikio.md": {
+      "overview": "说明 KvikIO 如何访问本地文件及兼容存储，并解释设备直读的适用条件。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/numba.md": {
+      "overview": "说明如何用 Numba 将 Python 计算编译为 CUDA 内核，并显式安排线程及数据访问。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/raft.md": {
+      "overview": "介绍 RAFT 的设备资源、流和内存管理，并以稀疏特征值问题等数值操作说明用法。",
+      "sections": []
+    },
+    "skills/optimize-for-gpu/references/warp.md": {
+      "overview": "说明 Warp 如何编译并运行仿真和空间计算内核，并比较其适用的计算任务。",
+      "sections": []
+    },
+    "skills/pacsomatic/SKILL.md": {
+      "overview": "为配对的肿瘤和正常 PacBio HiFi 数据生成样本表与版本固定的运行文件，并检查流程启动条件。",
+      "sections": []
+    },
+    "skills/paper-lookup/SKILL.md": {
+      "overview": "通过多个学术数据库查询论文、预印本、引文和开放获取记录，保留检索来源与可复查标识符。",
+      "sections": []
+    },
+    "skills/paperclip/SKILL.md": {
+      "overview": "用 GXL Paperclip 查阅生物医学论文、监管文件与临床试验记录，提取证据并将引用定位到原文行。",
+      "sections": []
+    },
+    "skills/paperzilla/SKILL.md": {
+      "overview": "从 Paperzilla 项目中检索论文推荐，读取论文记录与项目相关性说明，并导出筛选结果。",
+      "sections": []
+    },
+    "skills/parallel-web/SKILL.md": {
+      "overview": "从网页搜索、定向页面提取和专题调查中汇集带出处的证据，按问题整理实体记录或研究报告。",
+      "sections": []
+    },
+    "skills/pathml/SKILL.md": {
+      "overview": "将病理全切片图像分块并检查图像质量，用于多重染色定量、空间图分析和研究模型推断。",
+      "sections": []
+    },
+    "skills/pathway-enrichment/SKILL.md": {
+      "overview": "从基因列表或带排序的基因统计量计算基因集富集，评估通路或功能类别在比较中的代表性。",
+      "sections": []
+    },
+    "skills/peer-review/SKILL.md": {
+      "overview": "对照稿件中的主张、方法、统计和结果起草同行评议，将意见关联到具体证据与待澄清问题。",
+      "sections": []
+    },
+    "skills/pennylane/SKILL.md": {
+      "overview": "用可微分量子电路构建变分算法和量子经典混合模型，计算可观测量及其梯度。",
+      "sections": []
+    },
+    "skills/pennylane/references/advanced_features.md": {
+      "overview": "用示例说明量子电路模板的输入形状、混态噪声、脉冲演化及三量子比特纠错。",
+      "sections": []
+    },
+    "skills/pennylane/references/devices_backends.md": {
+      "overview": "比较本地量子模拟器和云端后端的接口要求，并标明供应商集成的核查范围。",
+      "sections": []
+    },
+    "skills/pennylane/references/getting_started.md": {
+      "overview": "以 QNode 为入口讲解量子测量、批量输入与梯度，并解释有限采样的不确定性。",
+      "sections": []
+    },
+    "skills/pennylane/references/optimization.md": {
+      "overview": "说明如何检查量子优化梯度与目标函数，并以最大割及二次优化问题核对符号和常数项。",
+      "sections": []
+    },
+    "skills/pennylane/references/quantum_chemistry.md": {
+      "overview": "以氢分子为例建立量子哈密顿量，比较变分基态能量和参考结果并检查粒子数。",
+      "sections": []
+    },
+    "skills/pennylane/references/quantum_circuits.md": {
+      "overview": "以受控门、测量反馈及量子傅里叶变换演示量子线路的构建、检查和变换。",
+      "sections": []
+    },
+    "skills/pennylane/references/quantum_ml.md": {
+      "overview": "演示在 PyTorch、JAX 和 Autograd 中训练量子模型时如何核对批次形状与梯度。",
+      "sections": []
+    },
+    "skills/phylogenetics/SKILL.md": {
+      "overview": "从同源序列推断系统发育树，汇总分支支持度并记录影响树形解释的比对、模型和定根选择。",
+      "sections": []
+    },
+    "skills/pi-agent/SKILL.md": {
+      "overview": "配置并扩展 Pi 终端助手，使研究计算应用能够接收模型事件、管理会话和接入项目工具。",
+      "sections": []
+    },
+    "skills/pkpd-modeling/SKILL.md": {
+      "overview": "对浓度、时间与药效观测进行药代动力学和药效动力学建模，输出暴露指标、参数估计与拟合诊断。",
+      "sections": []
+    },
+    "skills/polars-bio/SKILL.md": {
+      "overview": "以表格形式读取基因组数据，在明确坐标约定后查询区间重叠、最近特征、覆盖碱基和测序深度。",
+      "sections": []
+    },
+    "skills/polars/SKILL.md": {
+      "overview": "Polars 技能用同一份表格示例介绍列式计算。先读表达式如何定义变量，再读查询何时真正执行。",
+      "sections": [
+        {
+          "title": "读懂列表达式",
+          "lineRange": [
+            62,
+            79
+          ],
+          "explanation": "列引用、算术和别名可以组合成一个表达式。示例在 select 中把年龄换算为月，并为结果列取名，让读者同时看到原变量和输出含义。",
+          "tourOrder": 4
+        },
+        {
+          "title": "追踪惰性查询",
+          "lineRange": [
+            82,
+            109
+          ],
+          "explanation": "DataFrame 示例立即读表和筛选，LazyFrame 示例先记录筛选与选列，直到 collect 才执行优化后的查询。扫描时推断表结构仍可能读取数据，优化器则可将筛选与选列提前。",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "skills/polars/references/best_practices.md": {
+      "overview": "说明如何通过延迟执行、提前筛选列与行及流式处理减少大型表格运算的开销。",
+      "sections": []
+    },
+    "skills/polars/references/core_concepts.md": {
+      "overview": "解释 Polars 表达式的组合、上下文和列展开，以及表达式如何描述数据变换。",
+      "sections": []
+    },
+    "skills/polars/references/io_guide.md": {
+      "overview": "比较 CSV、Parquet、JSON、IPC、Excel 和数据库的读写方式以及类型推断的差异。",
+      "sections": []
+    },
+    "skills/polars/references/operations.md": {
+      "overview": "说明如何选择及增改列、按条件筛选和聚合，并给出对应的表达式写法。",
+      "sections": []
+    },
+    "skills/polars/references/pandas_migration.md": {
+      "overview": "从索引、内存布局、并行执行和延迟求值解释把 pandas 操作迁移到 Polars 的变化。",
+      "sections": []
+    },
+    "skills/polars/references/review.md": {
+      "overview": "记录 Polars 1.44.2 对前导零标识符、重复表头、缺失值及查询行为的原生验证。",
+      "sections": []
+    },
+    "skills/polars/references/transformations.md": {
+      "overview": "说明连接、拼接、透视和展开如何改变表形状，以及核对连接键与行数的要点。",
+      "sections": []
+    },
+    "skills/pptx-posters/SKILL.md": {
+      "overview": "将作者确认的内容与本地素材排成可编辑的 PowerPoint 科研海报，并核对成品尺寸和素材来源。",
+      "sections": []
+    },
+    "skills/pptx-posters/assets/generation_dependencies.json": {
+      "overview": "固定 PowerPoint 写入、图像处理和 XML 解析所用的三个软件包版本。",
+      "sections": []
+    },
+    "skills/pptx-posters/assets/poster_manifest_template.json": {
+      "overview": "提供海报内容清单的起始模板，留出文档标识、画布、素材来源与审批信息的位置。",
+      "sections": []
+    },
+    "skills/pptx-posters/assets/poster_quality_checklist.md": {
+      "overview": "列出海报交付前需逐项核对的作者批准记录、成品尺寸、可读性与输出文件检查项。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/manifest_spec.md": {
+      "overview": "定义海报清单的字段约束，将文稿内容、画布、实体输出要求和来源编号对应起来。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/poster_content_guide.md": {
+      "overview": "说明怎样把作者确认的文案和图表绑定到证据记录，并在内容取舍时保留原意。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/poster_design_principles.md": {
+      "overview": "说明视觉层次、最终字号、字体替换与文字对比度如何影响研究海报的可读性。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/poster_layout_design.md": {
+      "overview": "区分画布尺寸、印刷裁切尺寸、出血与安全边距，说明缩放时如何换算版面。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/pptx_security.md": {
+      "overview": "解释 PPTX 包中的关系与嵌入内容，列出静态检查应识别的外部引用和活动部件。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/security_validation.md": {
+      "overview": "记录研究海报生成工具一次维护复查的基线、修复、验证结果及残余低风险发现。",
+      "sections": []
+    },
+    "skills/pptx-posters/references/source_ledger.md": {
+      "overview": "列出海报设计、PowerPoint 尺寸、导出和无障碍要求等文档依据及其复核日期。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/_common.py": {
+      "overview": "为海报工具提供输入输出路径校验、原子写入及严格的 JSON 读取。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/_manifest.py": {
+      "overview": "逐项核验海报清单中的文档、画布、输出规格与来源关系，并计算内容摘要。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/_pptx.py": {
+      "overview": "静态解析 PPTX 归档内的 XML、内容类型和部件关系，为版式分析提供结构数据。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/check_layout.py": {
+      "overview": "对照海报清单检查元素边界、重叠、阅读顺序和按印刷尺寸换算的字号。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/check_palette.py": {
+      "overview": "计算声明色对的文字对比度，并用启发式指标检查海报配色之间的可区分性。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/generate_poster.py": {
+      "overview": "读取作者批准的本地清单，将文字和图片按指定版式写成单张可编辑的无宏海报。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/inspect_pptx.py": {
+      "overview": "将 PPTX 当作 ZIP 与 XML 静态检查，报告演示文件中部件与关系的检查结果。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/inventory_images.py": {
+      "overview": "记录海报本地图片的像素尺寸和文件摘要，并按最终摆放尺寸计算有效分辨率。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/plan_export.py": {
+      "overview": "将清单中的成品尺寸和交付要求整理为 PowerPoint 导出与印刷计划。",
+      "sections": []
+    },
+    "skills/pptx-posters/scripts/validate_manifest.py": {
+      "overview": "检查作者审批、素材与物理输出字段是否齐全，指出清单正式生成海报前的问题。",
+      "sections": []
+    },
+    "skills/primekg/SKILL.md": {
+      "overview": "查询固定版本的 PrimeKG 数据，返回基因、药物、疾病和表型的关系记录、相邻实体及短路径。",
+      "sections": []
+    },
+    "skills/protocolsio-integration/SKILL.md": {
+      "overview": "读取并导出指定版本的 protocols.io 科研记录，保留作者归属、结构和版本信息。",
+      "sections": []
+    },
+    "skills/pufferlib/SKILL.md": {
+      "overview": "按 PufferLib 的版本配置强化学习环境与策略，检查环境接口并记录训练配置、检查点和评估结果。",
+      "sections": []
+    },
+    "skills/pybamm/SKILL.md": {
+      "overview": "在给定锂离子电池参数及充放电条件下模拟电压曲线，比较测量数据并检查网格和求解器敏感性。",
+      "sections": []
+    },
+    "skills/pybamm/assets/chen2020-protocol.json": {
+      "overview": "提供采用 Chen2020 参数的单颗粒电池模型示例，规定初始荷电状态及放电、静置和充电顺序。",
+      "sections": []
+    },
+    "skills/pybamm/references/protocol-and-comparison.md": {
+      "overview": "定义电池模拟输入与输出曲线的字段，说明数值复核及与实测曲线比较时的约定。",
+      "sections": []
+    },
+    "skills/pybamm/scripts/simulate_battery.py": {
+      "overview": "这个脚本把充放电工况转为 PyBaMM 锂离子电池模型的时间序列。输出还记录求解器与网格改变后曲线的差异，方便比较数值误差。",
+      "sections": [
+        {
+          "title": "检查输入工况",
+          "lineRange": [
+            17,
+            60
+          ],
+          "explanation": "验证器检查模型、初始荷电状态、温度、采样周期和各阶段的时长。充电、放电与静置接受的字段不同，这让错误的工况能在求解前被发现。",
+          "tourOrder": 5
+        },
+        {
+          "title": "比较三次求解",
+          "lineRange": [
+            171,
+            199
+          ],
+          "explanation": "脚本分别以基准设置、更严的容差和更细的网格求解，保存三条曲线和参数快照。报告把基准与严容差、严容差与细网格分别比较，便于区分两种设置对结果的影响。",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "skills/pycalphad/SKILL.md": {
+      "overview": "根据热力学数据库和给定合金成分、温度计算平衡相、相分数与各相组成。",
+      "sections": []
+    },
+    "skills/pycalphad/assets/equilibrium.json": {
+      "overview": "提供等摩尔铜镍体系的示范平衡计算条件，列出候选相、三个温度点与数值容差。",
+      "sections": []
+    },
+    "skills/pycalphad/assets/ideal-cu-ni.tdb": {
+      "overview": "提供假想理想铜镍二元模型的热力学数据库，供教学计算核对固相与液相平衡。",
+      "sections": []
+    },
+    "skills/pycalphad/references/model-and-validation.md": {
+      "overview": "解释成分基准转换、候选相选择和求解器检查，并交代教学数据库的适用范围。",
+      "sections": []
+    },
+    "skills/pycalphad/scripts/equilibrate.py": {
+      "overview": "读取热力学数据库，在固定整体摩尔组成的多个温度点求平衡并检查计算结果。",
+      "sections": []
+    },
+    "skills/pydeseq2/SKILL.md": {
+      "overview": "依据生物学重复样本的 RNA 测序计数和实验设计估计差异表达，报告效应量与多重检验校正结果。",
+      "sections": []
+    },
+    "skills/pydicom/SKILL.md": {
+      "overview": "读取和检查 DICOM 文件中的元数据、传输语法与像素帧，支持格式转换和去标识化审查。",
+      "sections": []
+    },
+    "skills/pydicom/references/common_tags.md": {
+      "overview": "将 DICOM 标签分为技术、空间关系与身份信息，说明筛选可披露元数据时的依据。",
+      "sections": []
+    },
+    "skills/pydicom/references/transfer_syntaxes.md": {
+      "overview": "对照原生与封装传输语法，说明像素编解码插件、帧选择及解码前的检查。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/__init__.py": {
+      "overview": "将本地 DICOM 元数据检查、像素审阅和隐私辅助工具组织为 Python 包。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/_common.py": {
+      "overview": "为 DICOM 工具统一处理本地路径、文件大小、插件名称与输入参数的校验。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/anonymize_dicom.py": {
+      "overview": "生成假名化 DICOM 副本，处理标识符映射、日期偏移以及派生文件的元信息。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/deidentification_audit.py": {
+      "overview": "审查 DICOM 元数据中仍需人工核实的隐私字段，汇总脱敏复核线索。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/dicom_inventory.py": {
+      "overview": "仅读取元数据来盘点 DICOM 技术属性与结构异常，控制单次检查的文件范围。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/dicom_to_image.py": {
+      "overview": "从 DICOM 中选取一帧，应用灰阶显示变换并导出供非诊断性审阅的图像。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/extract_metadata.py": {
+      "overview": "从允许输出的技术标签提取元数据，生成脱敏的单文件记录与汇总报告。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/pixel_frame_planner.py": {
+      "overview": "根据元数据检查所选帧及像素规模，在实际解码前给出读取计划。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/transfer_syntax_inspector.py": {
+      "overview": "检查当前环境中已安装的编码器和解码器，按 DICOM 传输语法列出可用能力。",
+      "sections": []
+    },
+    "skills/pydicom/scripts/uid_mapping_validator.py": {
+      "overview": "核对 DICOM 标识符映射的一致性，报告校验结果时隐藏原始标识符。",
+      "sections": []
+    },
+    "skills/pyhealth/SKILL.md": {
+      "overview": "将病历、信号或医学编码整理为临床预测任务，训练模型并按患者评估死亡、再入院等结局。",
+      "sections": []
+    },
+    "skills/pymatgen/SKILL.md": {
+      "overview": "解析和转换晶体结构及计算材料数据，分析晶体对称性、相图和电子结构数据并保留来源。",
+      "sections": []
+    },
+    "skills/pymatgen/references/analysis_modules.md": {
+      "overview": "解释容差和结构匹配、局部环境、相图、能带与态密度分析各自需要的输入及模型假设。",
+      "sections": []
+    },
+    "skills/pymatgen/references/core_classes.md": {
+      "overview": "说明元素、物种、成分、晶格和周期结构之间的关系，以及结构对象中的坐标与单位约定。",
+      "sections": []
+    },
+    "skills/pymatgen/references/io_formats.md": {
+      "overview": "对比 CIF、POSCAR、JSON 及计算程序文件的读写语义，列出转换时可能丢失的结构信息。",
+      "sections": []
+    },
+    "skills/pymatgen/references/materials_project_api.md": {
+      "overview": "说明如何限定 Materials Project 查询范围、选择字段和记录来源，并交代计算性质的适用范围。",
+      "sections": []
+    },
+    "skills/pymatgen/references/transformations_workflows.md": {
+      "overview": "说明超胞、替位和晶胞标准化怎样改变结构，及如何为每个衍生结构保留来源和变换记录。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/_common.py": {
+      "overview": "为材料分析脚本统一校验本地路径、拒绝重复 JSON 键和非有限数，并处理结果文件写入。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/artifact_manifest.py": {
+      "overview": "为指定的本地材料文件计算校验值，生成记录文件来源的清单并限制处理规模。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/composition_structure_validator.py": {
+      "overview": "审核化学成分或本地周期结构的表示、占位及原子间距离，保留输入结构原样。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/io_conversion_plan.py": {
+      "overview": "根据输入输出格式列出结构转换所需的信息、可能损失的属性和待确认事项。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/mp_query.py": {
+      "overview": "生成限定字段与筛选范围的 Materials Project 查询计划，并可按该计划取得摘要记录。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/phase_diagram_generator.py": {
+      "overview": "从附有来源信息的本地能量数据构建材料相图，汇总稳态判断并可输出图形。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/structure_analyzer.py": {
+      "overview": "对本地周期结构汇总位点、近邻、最短周期距离和对称性，并限制报告的数据量。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/structure_converter.py": {
+      "overview": "将一个本地周期结构转换为目标格式，并要求使用者明确确认该格式可能丢失的信息。",
+      "sections": []
+    },
+    "skills/pymatgen/scripts/symmetry_sensitivity_report.py": {
+      "overview": "在给定容差范围内反复计算空间群，报告同一晶体的对称性判定对容差的敏感程度。",
+      "sections": []
+    },
+    "skills/pymc/SKILL.md": {
+      "overview": "把科学假设表达为贝叶斯模型，估计参数后验分布，并用采样诊断和后验预测检查模型表现。",
+      "sections": []
+    },
+    "skills/pymc/assets/hierarchical_model_template.py": {
+      "overview": "用合成数据演示分层回归，分别为已观测组与新组构造含不确定性的预测。",
+      "sections": []
+    },
+    "skills/pymc/assets/linear_regression_template.py": {
+      "overview": "用合成数据演示 PyMC 线性回归，涵盖预测变量标准化、模型拟合与预测检查。",
+      "sections": []
+    },
+    "skills/pymc/references/distributions.md": {
+      "overview": "按连续和离散类型整理常用 PyMC 概率分布，说明其参数和适用数据。",
+      "sections": []
+    },
+    "skills/pymc/references/model_patterns.md": {
+      "overview": "对照线性、逻辑、分层及混合模型等结构，说明常见贝叶斯建模问题的表达方式。",
+      "sections": []
+    },
+    "skills/pymc/references/sampling_inference.md": {
+      "overview": "讨论采样器与模型几何的关系，说明离散变量、变分近似及预测抽样的诊断要点。",
+      "sections": []
+    },
+    "skills/pymc/references/standard_workflow.md": {
+      "overview": "以完整回归示例串联数据定义、模型拟合、预测和诊断，并区分不同的不确定性来源。",
+      "sections": []
+    },
+    "skills/pymc/references/workflows.md": {
+      "overview": "讨论训练集缩放、缺失预测变量、混合模型可识别性及留出数据上的预测评价。",
+      "sections": []
+    },
+    "skills/pymc/scripts/model_comparison.py": {
+      "overview": "比较使用相同观测拟合的模型，检查留一法可靠性，并提供模型平均与比较图。",
+      "sections": []
+    },
+    "skills/pymc/scripts/model_diagnostics.py": {
+      "overview": "汇总后验采样诊断并生成诊断报告，同时比较先验与后验分布的变化。",
+      "sections": []
+    },
+    "skills/pymoo/SKILL.md": {
+      "overview": "在给定目标和约束下搜索可行解，近似 Pareto 前沿并评估多目标设计间的取舍。",
+      "sections": []
+    },
+    "skills/pymoo/references/algorithms.md": {
+      "overview": "比较遗传算法、差分进化、粒子群及多目标算法的适用情形和问题假设。",
+      "sections": []
+    },
+    "skills/pymoo/references/constraints_mcdm.md": {
+      "overview": "说明如何为 Pymoo 编码约束、筛选可行解，并用权重和标量化比较目标间的取舍。",
+      "sections": []
+    },
+    "skills/pymoo/references/lifecycle.md": {
+      "overview": "说明如何限定优化过程、读取回调记录和恢复检查点，并保存复现运行所需的状态。",
+      "sections": []
+    },
+    "skills/pymoo/references/operators.md": {
+      "overview": "比较连续、二元、整数和排列变量的遗传算子，说明怎样匹配采样、交叉、变异及修复策略。",
+      "sections": []
+    },
+    "skills/pymoo/references/parallelization.md": {
+      "overview": "说明逐个候选解的评估如何使用线程、进程或 Joblib，并讨论并行开销与任务粒度。",
+      "sections": []
+    },
+    "skills/pymoo/references/problems.md": {
+      "overview": "汇集 Ackley、Rastrigin 等单目标和多目标基准，说明其默认维度和适用的算法检验。",
+      "sections": []
+    },
+    "skills/pymoo/references/quick_start_workflows.md": {
+      "overview": "用有界示例串联单目标、多目标、自定义问题与约束处理，说明如何读取优化结果。",
+      "sections": []
+    },
+    "skills/pymoo/references/visualization.md": {
+      "overview": "对比散点图、平行坐标、热图和收敛图，说明如何用可行且有限的目标值展示优化结果。",
+      "sections": []
+    },
+    "skills/pymoo/scripts/custom_problem_example.py": {
+      "overview": "定义双目标问题与带约束问题，演示自定义目标、约束表达及可行解的取得。",
+      "sections": []
+    },
+    "skills/pymoo/scripts/decision_making_example.py": {
+      "overview": "用伪权重比较不同偏好下选中的帕累托候选解，并将它们与极端解一同展示。",
+      "sections": []
+    },
+    "skills/pymoo/scripts/many_objective_example.py": {
+      "overview": "在五目标 DTLZ2 问题上用 NSGA-III 和参考方向搜索解集，并展示目标之间的权衡。",
+      "sections": []
+    },
+    "skills/pymoo/scripts/multi_objective_example.py": {
+      "overview": "在双目标 ZDT1 基准上用 NSGA-II 搜索非支配解，并绘出近似帕累托前沿。",
+      "sections": []
+    },
+    "skills/pymoo/scripts/single_objective_example.py": {
+      "overview": "在十维球函数上使用遗传算法演示单目标最小化，并记录所得解和目标值。",
+      "sections": []
+    },
+    "skills/pyopenms/SKILL.md": {
+      "overview": "从质谱文件提取色谱与谱峰特征，生成定量表并保留肽段或小分子注释的证据。",
+      "sections": []
+    },
+    "skills/pysam/SKILL.md": {
+      "overview": "读取和索引基因组比对及变异文件，按指定参考坐标提取区域记录或汇总读段覆盖。",
+      "sections": []
+    },
+    "skills/pytdc/SKILL.md": {
+      "overview": "从 Therapeutics Data Commons 获取治疗研究的机器学习数据，按任务选择数据划分和评价指标以进行基准比较。",
+      "sections": []
+    },
+    "skills/pytorch-lightning/SKILL.md": {
+      "overview": "将 PyTorch 模型、训练循环、日志和检查点组织为可重复运行的实验，并支持分布式训练。",
+      "sections": []
+    },
+    "skills/pyzotero/SKILL.md": {
+      "overview": "借助 Pyzotero 查询和整理 Zotero 书目条目、集合、标签与附件，并导出引文记录。",
+      "sections": []
+    },
+    "skills/pyzotero/references/authentication.md": {
+      "overview": "说明如何按个人或群组文献库配置 Pyzotero 访问权限，并区分本地与远程访问。",
+      "sections": []
+    },
+    "skills/pyzotero/references/cli.md": {
+      "overview": "说明本地 Zotero 客户端的检索、条目读取和编辑能力，以及各项功能的版本要求。",
+      "sections": []
+    },
+    "skills/pyzotero/references/collections.md": {
+      "overview": "解释 Zotero 合集的层级结构、批量修改响应，以及删除父合集对条目的影响。",
+      "sections": []
+    },
+    "skills/pyzotero/references/error-handling.md": {
+      "overview": "整理读取异常、版本冲突、字段无效和请求限流的表现与可恢复条件。",
+      "sections": []
+    },
+    "skills/pyzotero/references/exports.md": {
+      "overview": "说明如何将 Zotero 记录导出为 BibTeX、CSL JSON、RIS 或格式化参考文献。",
+      "sections": []
+    },
+    "skills/pyzotero/references/files-attachments.md": {
+      "overview": "说明附件的查找、上传和下载，并解释如何逐条核对批量附件操作的结果。",
+      "sections": []
+    },
+    "skills/pyzotero/references/full-text.md": {
+      "overview": "解释如何读取附件全文索引、发现更新记录，以及区分全文内容读取和检索。",
+      "sections": []
+    },
+    "skills/pyzotero/references/mcp.md": {
+      "overview": "记录通过可选 MCP 服务访问本地 Zotero 文献库所需的组件及可用工具。",
+      "sections": []
+    },
+    "skills/pyzotero/references/pagination.md": {
+      "overview": "比较逐页读取、生成器与收集全部结果的方式，说明如何完整获取长条目列表。",
+      "sections": []
+    },
+    "skills/pyzotero/references/read-api.md": {
+      "overview": "介绍如何读取条目、子条目、合集和标签，以及如何从返回结构定位文献字段。",
+      "sections": []
+    },
+    "skills/pyzotero/references/saved-searches.md": {
+      "overview": "说明已保存检索的条件、运算符和取值如何组合，并列出创建及读取方式。",
+      "sections": []
+    },
+    "skills/pyzotero/references/search-params.md": {
+      "overview": "汇总读取请求的查询、排序、标签和文献类型参数，以及参数的生效范围。",
+      "sections": []
+    },
+    "skills/pyzotero/references/tags.md": {
+      "overview": "区分手工标签和自动标签，说明如何按标签检索文献及批量维护条目标记。",
+      "sections": []
+    },
+    "skills/pyzotero/references/write-api.md": {
+      "overview": "说明怎样按文献类型创建条目及附件，处理批量响应、版本信息和后续修改。",
+      "sections": []
+    },
+    "skills/qiime2-amplicon/SKILL.md": {
+      "overview": "从双端 16S 扩增子测序记录整理群落序列变体表和分类注释，并保存分析来源。",
+      "sections": []
+    },
+    "skills/qiskit/SKILL.md": {
+      "overview": "用 Qiskit 构建量子电路并适配目标设备，比较模拟器和量子处理器返回的测量分布或期望值。",
+      "sections": []
+    },
+    "skills/qiskit/references/algorithms.md": {
+      "overview": "列出 Qiskit 核心及扩展包的算法分工，以变分求解、搜索和相位估计说明选择依据。",
+      "sections": []
+    },
+    "skills/qiskit/references/backends.md": {
+      "overview": "梳理量子后端的目标能力、模拟与噪声模型，说明本地模拟器和云端运行的条件。",
+      "sections": []
+    },
+    "skills/qiskit/references/circuits.md": {
+      "overview": "解释线路指令、比特顺序、参数和控制流的表示，并说明测量与序列化的行为。",
+      "sections": []
+    },
+    "skills/qiskit/references/migration.md": {
+      "overview": "对照新旧接口，说明迁移到 Qiskit 2.5 和 Runtime 0.50 时原语与结果结构的变化。",
+      "sections": []
+    },
+    "skills/qiskit/references/patterns.md": {
+      "overview": "以本地贝尔态等例子串联问题映射、线路优化、执行和结果解读。",
+      "sections": []
+    },
+    "skills/qiskit/references/primitives.md": {
+      "overview": "说明 V2 采样与估计原语的输入单元，以及多线路、参数扫描和返回数据的组织方式。",
+      "sections": []
+    },
+    "skills/qiskit/references/setup.md": {
+      "overview": "列出经核对的 SDK 与可选包版本，说明本地环境检查和量子云平台的认证条件。",
+      "sections": []
+    },
+    "skills/qiskit/references/sources.md": {
+      "overview": "汇集官方接口文档、已发布源码与本地验证记录，供核对版本及示例适用范围。",
+      "sections": []
+    },
+    "skills/qiskit/references/testing.md": {
+      "overview": "说明如何分层验证线路语义、比特顺序与随机采样，并用固定种子复现实例。",
+      "sections": []
+    },
+    "skills/qiskit/references/transpilation.md": {
+      "overview": "解释如何按后端指令集转译量子线路，并在布局变换后同步更新可观测量。",
+      "sections": []
+    },
+    "skills/qiskit/references/visualization.md": {
+      "overview": "对照线路图、计数图、量子态与后端布局图的绘制方法，并标明相应依赖。",
+      "sections": []
+    },
+    "skills/qiskit/scripts/check_environment.py": {
+      "overview": "在本地检查 Qiskit 包的安装版本和可导入状态，生成环境报告。",
+      "sections": []
+    },
+    "skills/qiskit/scripts/inspect_runtime.py": {
+      "overview": "查询一个 IBM Runtime 后端的能力和目标属性，供提交量子任务前核对。",
+      "sections": []
+    },
+    "skills/qiskit/scripts/run_local_primitives.py": {
+      "overview": "使用本地 V2 原语运行参数化量子线路，汇总采样计数和期望值估计。",
+      "sections": []
+    },
+    "skills/qutip/SKILL.md": {
+      "overview": "模拟封闭或开放量子系统的动力学、稳态和谱性质，并检查物理维度及数值收敛。",
+      "sections": []
+    },
+    "skills/qutip/references/advanced.md": {
+      "overview": "介绍 QuTiP 中 Bloch–Redfield、随机演化、Floquet 和层级方程方法的适用模型。",
+      "sections": []
+    },
+    "skills/qutip/references/analysis.md": {
+      "overview": "说明怎样从量子态求期望值、熵、纯度、稳态和双时关联，并用不变量核查解释。",
+      "sections": []
+    },
+    "skills/qutip/references/core_concepts.md": {
+      "overview": "用态矢量与密度矩阵说明量子对象的维度表示、物理状态条件和单位约定。",
+      "sections": []
+    },
+    "skills/qutip/references/time_evolution.md": {
+      "overview": "区分幺正演化、主方程与量子跳跃求解器的输入假设及其产生的轨迹数据。",
+      "sections": []
+    },
+    "skills/qutip/references/visualization.md": {
+      "overview": "说明如何选择相空间坐标与轴序，并在一致网格上绘制和比较 Wigner 或 Husimi 分布。",
+      "sections": []
+    },
+    "skills/qutip/scripts/_common.py": {
+      "overview": "为量子模拟工具限定文件读取范围、核验 JSON 字段，并检查数值的有限性。",
+      "sections": []
+    },
+    "skills/qutip/scripts/convergence_sweep.py": {
+      "overview": "改变数值容差或轨迹设置重复求解，用结果间的差异检查量子模拟收敛性。",
+      "sections": []
+    },
+    "skills/qutip/scripts/qobj_model_validator.py": {
+      "overview": "检查 JSON 中量子态、算符和复数矩阵的维度及物理条件，输出模型摘要。",
+      "sections": []
+    },
+    "skills/qutip/scripts/result_audit.py": {
+      "overview": "检查可移植的量子模拟和收敛报告，核对数值序列及已记录的物理检验。",
+      "sections": []
+    },
+    "skills/qutip/scripts/solver_config_planner.py": {
+      "overview": "根据模型性质和计算限制给出量子求解器配置，列明运行后需要验证的结果。",
+      "sections": []
+    },
+    "skills/qutip/scripts/steady_state_spectrum_planner.py": {
+      "overview": "列出 QuTiP 稳态与谱计算所需的模型假设、计算选择和诊断项目。",
+      "sections": []
+    },
+    "skills/qutip/scripts/two_level_simulation.py": {
+      "overview": "模拟二能级开放量子系统，保存态演化诊断、可观测量与重复随机计算所需的种子信息。",
+      "sections": []
+    },
+    "skills/rdkit/SKILL.md": {
+      "overview": "读取 SMILES 或 SDF 中的分子结构，计算描述符和指纹，并按子结构或相似度检索分子。",
+      "sections": []
+    },
+    "skills/relion/SKILL.md": {
+      "overview": "依据单颗粒冷冻电镜数据重建三维密度图，通过独立半图及其傅里叶壳层相关性评估重建质量。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/SKILL.md": {
+      "overview": "以统一参考群体为基准，将体重、活动等动物福利观测合成为逐只逐日的 RELSA 严重度评分。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/assets/example_cohort.csv": {
+      "overview": "提供带组别和观测日的动物纵向示例数据，含体温、体重、评分与炎症指标等字段。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/references/forecasting.md": {
+      "overview": "说明 RELSA 时间序列的 ARIMA 探索性预测，讨论时间间隔、验证和误差汇总约定。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/references/relsa-method.md": {
+      "overview": "解释 RELSA 参考尺度、变量方向与缺失值的处理规则，并记录与上游实现的差异。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/references/thresholds-and-zones.md": {
+      "overview": "通过评分密度的局部低点解释候选严重度分区，并说明带宽和抽样群体的影响。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/scripts/_common.py": {
+      "overview": "校验 RELSA 队列表结构，统一基线百分比与评分尺度，并计算预测评价指标。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/scripts/forecast_relsa.py": {
+      "overview": "按个体整理 RELSA 时间序列，以 ARIMA 预测严重度轨迹并支持滚动评估。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/scripts/kde_thresholds.py": {
+      "overview": "估计 RELSA 评分的核密度，用谷值寻找候选分界，并统计各分区涵盖的观测数。",
+      "sections": []
+    },
+    "skills/relsa-severity-assessment/scripts/relsa_score.py": {
+      "overview": "在指定参考群体上建立严重度尺度，按变量方向和权重计算每条观测的 RELSA 分数。",
+      "sections": []
+    },
+    "skills/research-grants/SKILL.md": {
+      "overview": "对照具体资助公告审阅研究者的申请稿，核对研究目标、可行性、经费与附件要求。",
+      "sections": []
+    },
+    "skills/research-lookup/SKILL.md": {
+      "overview": "按论文或研究简报的问题检索学术文献，整理研究摘要、分歧及论点对应的候选来源。",
+      "sections": []
+    },
+    "skills/rowan/SKILL.md": {
+      "overview": "在 Rowan 云平台为给定分子构象或性质建立计算任务，收集构象集合及模型预测值。",
+      "sections": []
+    },
+    "skills/scanpy/SKILL.md": {
+      "overview": "从单细胞 RNA 表达矩阵生成质控指标、低维嵌入、细胞簇及候选标志基因。",
+      "sections": []
+    },
+    "skills/scholar-evaluation/SKILL.md": {
+      "overview": "对论文、研究方案或初稿给出可回溯到原文的改进意见，并审查低风险评价量表的条目。",
+      "sections": []
+    },
+    "skills/scientific-brainstorming/SKILL.md": {
+      "overview": "围绕待解的科研问题生成多个候选解释，记录各自的假设、可观察预测与优先级依据。",
+      "sections": []
+    },
+    "skills/scientific-critical-thinking/SKILL.md": {
+      "overview": "审查研究主张、效应估计与设计之间的对应关系，识别潜在混杂、偏倚和推论边界。",
+      "sections": []
+    },
+    "skills/scientific-schematics/SKILL.md": {
+      "overview": "将已给定的科学概念、标签及关系绘成栅格示意图草稿，并据视觉审查意见修订。",
+      "sections": []
+    },
+    "skills/scientific-slides/SKILL.md": {
+      "overview": "根据科研报告的听众、主要发现和时长编排讲述顺序，制作 PowerPoint 或 Beamer 演示文稿。",
+      "sections": []
+    },
+    "skills/scientific-visualization/SKILL.md": {
+      "overview": "这项技能把科研图表视为需要交代证据、统计口径和呈现场景的研究输出。图表生成后的检查涵盖导出文件、配色与最终版面的人工审阅。",
+      "sections": [
+        {
+          "title": "让图形保留数据含义",
+          "lineRange": [
+            30,
+            68
+          ],
+          "explanation": "先记录变量、单位、重复观测结构、估计量和图形最终使用的尺寸。图中的误差区间需要命名，缺失值需要单独表示，颜色可以和符号、线型或直接标注配合传递类别。",
+          "tourOrder": 6
+        },
+        {
+          "title": "按成品尺寸复查",
+          "lineRange": [
+            172,
+            179
+          ],
+          "explanation": "导出后先检查元数据、配色和目标期刊要求，再把图放回实际页面查看。图例、文字、比例尺和图注是否清晰，仍需对照底层数据和最终呈现效果。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "skills/scientific-visualization/assets/color_palettes.py": {
+      "overview": "提供科学制图用的 sRGB 调色板和取色接口，便于在不同图中保持配色一致。",
+      "sections": []
+    },
+    "skills/scientific-visualization/assets/nature.mplstyle": {
+      "overview": "给出按 Nature 期刊单栏宽度起草图表的 Matplotlib 预设，包括字体、线宽和色序。",
+      "sections": []
+    },
+    "skills/scientific-visualization/assets/presentation.mplstyle": {
+      "overview": "为演讲和海报图表设置较大字号和较粗线条，以改善投影及较远观看时的辨识度。",
+      "sections": []
+    },
+    "skills/scientific-visualization/assets/publication.mplstyle": {
+      "overview": "给出通用科研出版图的单栏尺寸、字号和坐标轴样式，可作为排版起点。",
+      "sections": []
+    },
+    "skills/scientific-visualization/assets/publisher_profiles.json": {
+      "overview": "存储多个出版方图表要求的带日期快照，供导出规划工具按目标刊物读取。",
+      "sections": []
+    },
+    "skills/scientific-visualization/references/color_palettes.md": {
+      "overview": "说明如何按数据含义选用离散或连续色图，并结合背景、对比度和灰度审查可读性。",
+      "sections": []
+    },
+    "skills/scientific-visualization/references/journal_requirements.md": {
+      "overview": "汇集不同期刊及投稿阶段的图件规格快照，注明资料日期和需向刊方复核的项目。",
+      "sections": []
+    },
+    "skills/scientific-visualization/references/matplotlib_examples.md": {
+      "overview": "用绘图库实例展示如何保留原始观测、表示缺失与不确定性，并控制图幅和渲染后端。",
+      "sections": []
+    },
+    "skills/scientific-visualization/references/publication_guidelines.md": {
+      "overview": "解释坐标基线、原始观测和不确定性对证据呈现的影响，并说明如何标示缺失或删失数据。",
+      "sections": []
+    },
+    "skills/scientific-visualization/references/sources.md": {
+      "overview": "记录制图工具版本、颜色可访问性资料及出版社依据，便于核对不同建议的出处。",
+      "sections": []
+    },
+    "skills/scientific-visualization/scripts/_common.py": {
+      "overview": "为制图脚本提供输入输出路径检查、正数校验、文件原子写入和统一的 JSON 输出。",
+      "sections": []
+    },
+    "skills/scientific-visualization/scripts/export_plan.py": {
+      "overview": "依据带日期的出版方资料生成图件导出计划，并将实际格式和尺寸与计划要求逐项比较。",
+      "sections": []
+    },
+    "skills/scientific-visualization/scripts/figure_export.py": {
+      "overview": "按明确的尺寸、字体和格式设置导出 Matplotlib 图件，并记录软件版本及来源信息。",
+      "sections": []
+    },
+    "skills/scientific-visualization/scripts/image_metadata.py": {
+      "overview": "读取栅格图、SVG、PDF 或 EPS 的尺寸、分辨率或字体信息，并按给定约束检查。",
+      "sections": []
+    },
+    "skills/scientific-visualization/scripts/palette_audit.py": {
+      "overview": "这个脚本把一组 sRGB 颜色转换为可查看的配色检查记录。它分别评估前景对背景的对比度、以及不同颜色转成灰度后能否分辨。",
+      "sections": [
+        {
+          "title": "从颜色计算明度",
+          "lineRange": [
+            49,
+            79
+          ],
+          "explanation": "代码先将 sRGB 通道线性化，再按通道权重计算相对亮度。亮度用来求两种颜色的 WCAG 对比度，也用于计算灰度检查所需的 CIE L*。",
+          "tourOrder": 6
+        },
+        {
+          "title": "读懂两类检查结果",
+          "lineRange": [
+            139,
+            214
+          ],
+          "explanation": "脚本逐色记录背景对比度，再逐对记录色彩的明度差和是否需要复核。输出分别统计两类待复核项，并提示读者把标记、线型等冗余编码放在最终图形中一起检查。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "skills/scientific-visualization/scripts/style_presets.py": {
+      "overview": "集中管理科研图表的 Matplotlib 样式、调色板及尺寸，并支持仅在指定绘图范围内应用。",
+      "sections": []
+    },
+    "skills/scientific-visualization/scripts/style_preview.py": {
+      "overview": "用固定数据生成所选制图样式的预览图，便于直观核对字体、线条与配色效果。",
+      "sections": []
+    },
+    "skills/scientific-writing/SKILL.md": {
+      "overview": "依据研究记录撰写和修订论文或报告，逐项核对陈述、引文、图表与报告规范。",
+      "sections": []
+    },
+    "skills/scikit-bio/SKILL.md": {
+      "overview": "根据群落丰度、序列或系统发育树计算多样性和样本间距离，并通过排序和置换检验比较群落。",
+      "sections": []
+    },
+    "skills/scikit-learn/SKILL.md": {
+      "overview": "把特征预处理、分类或回归模型和交叉验证组织成可重复的机器学习流程，也支持聚类与降维。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/common_workflows.md": {
+      "overview": "通过分类和聚类实例说明如何把预处理与建模串联，并选择相应的评价方式。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/core_capabilities.md": {
+      "overview": "按监督学习、无监督学习、预处理和模型评估梳理 scikit-learn 的主要能力及使用场景。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/model_evaluation.md": {
+      "overview": "说明如何划分训练与测试集、选择交叉验证策略，并用与任务相符的指标比较模型。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/pipelines_and_composition.md": {
+      "overview": "说明 Pipeline 与组合估计器如何为不同类型的列安排变换，并在训练折内学习预处理参数。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/preprocessing.md": {
+      "overview": "比较特征标准化、归一化和稳健缩放等变换，说明如何根据变量性质准备模型输入。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/quick_reference.md": {
+      "overview": "整理常用导入、分类及回归流水线的简明模板，便于按任务查找估计器和评价接口。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/supervised_learning.md": {
+      "overview": "对比线性模型、支持向量机等分类和回归方法，说明不同预测目标对应的估计器。",
+      "sections": []
+    },
+    "skills/scikit-learn/references/unsupervised_learning.md": {
+      "overview": "说明质心、密度和层次聚类等无监督方法，以及算法假设如何影响样本分组。",
+      "sections": []
+    },
+    "skills/scikit-learn/scripts/classification_pipeline.py": {
+      "overview": "将混合类型特征的预处理、分类训练、超参数搜索和测试集评估放在同一条流水线中。",
+      "sections": []
+    },
+    "skills/scikit-learn/scripts/clustering_analysis.py": {
+      "overview": "比较多种聚类算法和候选簇数，汇总评估指标并绘制聚类结果。",
+      "sections": []
+    },
+    "skills/scikit-survival/SKILL.md": {
+      "overview": "对带右删失或竞争事件的随访数据进行生存分析，输出风险排序、生存概率或累积发生率。",
+      "sections": []
+    },
+    "skills/scikit-survival/references/competing-risks.md": {
+      "overview": "解释竞争事件的编码，以及如何估算各事件的累计发生率和置信区间。",
+      "sections": []
+    },
+    "skills/scikit-survival/references/cox-models.md": {
+      "overview": "比较 Cox、正则化 Cox 和 IPC 岭回归，说明风险解释、调参及特征选择的不确定性。",
+      "sections": []
+    },
+    "skills/scikit-survival/references/data-handling.md": {
+      "overview": "区分右删失与竞争风险结局的编码，说明如何在训练数据中完成特征预处理以避免泄漏。",
+      "sections": []
+    },
+    "skills/scikit-survival/references/ensemble-models.md": {
+      "overview": "比较生存树、随机生存森林与提升方法，并说明袋外估计、缺失值和内存的处理差异。",
+      "sections": []
+    },
+    "skills/scikit-survival/references/evaluation-metrics.md": {
+      "overview": "按预测目标区分风险排序、生存概率和校准，说明删失条件下各评估指标的输入要求。",
+      "sections": []
+    },
+    "skills/scikit-survival/references/svm-models.md": {
+      "overview": "对比线性与核生存支持向量机的预测目标，解释特征缩放、排序得分和预测时间的区别。",
+      "sections": []
+    },
+    "skills/scikit-survival/scripts/_common.py": {
+      "overview": "统一校验生存分析用的概率、时间、字段名和本地文件，并为输出提供原子写入。",
+      "sections": []
+    },
+    "skills/scikit-survival/scripts/competing_risk_cif.py": {
+      "overview": "从本地事件类型和观察时间估算非参数累计发生率，并给出指定时间点的结果。",
+      "sections": []
+    },
+    "skills/scikit-survival/scripts/evaluate_survival_metrics.py": {
+      "overview": "核对时间网格、预测值与训练及测试结局后，计算适用于右删失数据的生存评估指标。",
+      "sections": []
+    },
+    "skills/scikit-survival/scripts/model_report.py": {
+      "overview": "将本地汇总的训练与评估结果整理为 Markdown 模型卡，记录特征和可报告的指标。",
+      "sections": []
+    },
+    "skills/scikit-survival/scripts/train_survival_model.py": {
+      "overview": "在明确结局字段的本地数据上训练 Cox 或集成模型，按分层切分开展调参并导出预测。",
+      "sections": []
+    },
+    "skills/scikit-survival/scripts/validate_survival_csv.py": {
+      "overview": "校验生存数据表中的事件编码与随访时间，并可将通过校验的数据写成结构化数组。",
+      "sections": []
+    },
+    "skills/scvelo/SKILL.md": {
+      "overview": "利用单细胞中已剪接与未剪接的 RNA 计数估计表达变化方向、速度图和相对潜在时间。",
+      "sections": []
+    },
+    "skills/scvi-tools/SKILL.md": {
+      "overview": "用概率模型整合单细胞组学数据，生成潜在表示、细胞注释或差异表达的后验估计。",
+      "sections": []
+    },
+    "skills/seaborn/SKILL.md": {
+      "overview": "根据表格数据绘制分布、关系和分组比较图，并控制聚合方式、缺失值及不确定性区间。",
+      "sections": []
+    },
+    "skills/seaborn/references/examples.md": {
+      "overview": "用探索性分布图、关联图和论文图表示例说明如何把数据表组织成可比较的视图。",
+      "sections": []
+    },
+    "skills/seaborn/references/function_reference.md": {
+      "overview": "按关系、分布和分类等任务列出主要 Seaborn 函数，便于按绘图目标查找接口。",
+      "sections": []
+    },
+    "skills/seaborn/references/grids_and_levels.md": {
+      "overview": "说明 FacetGrid、PairGrid 和 JointGrid 的用途，以及图级与坐标轴级接口的返回对象差异。",
+      "sections": []
+    },
+    "skills/seaborn/references/objects_interface.md": {
+      "overview": "解释 Seaborn 对象接口如何组合图层、标记、统计变换与位置调整来表达绘图意图。",
+      "sections": []
+    },
+    "skills/seaborn/references/palettes_and_theming.md": {
+      "overview": "按类别、顺序及有中心值的数据比较调色板，并说明主题和色觉可辨性对读图的影响。",
+      "sections": []
+    },
+    "skills/seaborn/references/patterns_and_troubleshooting.md": {
+      "overview": "用多面板图和时间序列置信带等例子串联常用画法与故障排查，帮助定位作图异常。",
+      "sections": []
+    },
+    "skills/seaborn/references/plotting_functions.md": {
+      "overview": "按关系、分布、分组比较和回归说明各类图形的用途，帮助根据变量类型选择画法。",
+      "sections": []
+    },
+    "skills/shap/SKILL.md": {
+      "overview": "针对给定机器学习模型计算特征对单次预测的贡献，并汇总多个样本的归因分布。",
+      "sections": []
+    },
+    "skills/shap/references/data-maskers.md": {
+      "overview": "解释背景样本与特征遮蔽方式如何界定 SHAP 的比较基准，以及怎样检查样本量影响。",
+      "sections": []
+    },
+    "skills/shap/references/explainers.md": {
+      "overview": "根据模型类型、输出形式及特征扰动假设比较 SHAP 解释器的适用条件。",
+      "sections": []
+    },
+    "skills/shap/references/migration.md": {
+      "overview": "梳理迁移至 SHAP 0.52 时输出形状、默认设置与 Explanation 接口的变化。",
+      "sections": []
+    },
+    "skills/shap/references/modalities.md": {
+      "overview": "说明文本、图像和深度模型在遮蔽输入、选择输出和解释结果时各自的要求。",
+      "sections": []
+    },
+    "skills/shap/references/plots.md": {
+      "overview": "按单个预测、全局排序及群组比较区分 SHAP 图形，并列出绘图前的维度检查。",
+      "sections": []
+    },
+    "skills/shap/references/theory.md": {
+      "overview": "从合作博弈解释特征贡献的加法分解，以及价值函数和背景分布如何改变归因。",
+      "sections": []
+    },
+    "skills/shap/references/troubleshooting.md": {
+      "overview": "按环境、数组形状及输出含义排查 SHAP 解释结果异常，列出定位问题所需信息。",
+      "sections": []
+    },
+    "skills/shap/references/workflows.md": {
+      "overview": "用表格数据审查示例说明如何固定预测目标、选择背景样本并检查留出样本的归因。",
+      "sections": []
+    },
+    "skills/shap/scripts/tabular_report.py": {
+      "overview": "从内置表格数据生成 SHAP 报告，核对目标输出和贡献值后保存解释结果与图形。",
+      "sections": []
+    },
+    "skills/simpy/SKILL.md": {
+      "overview": "把过程、事件和竞争资源描述为离散事件仿真，输出队列长度、等待时间等模拟统计量。",
+      "sections": []
+    },
+    "skills/simpy/references/cli-guide.md": {
+      "overview": "说明队列情景和重复试验的配置字段、运行边界，以及如何解读事件轨迹和汇总结果。",
+      "sections": []
+    },
+    "skills/simpy/references/events.md": {
+      "overview": "解释事件生命周期、回调、超时与进程的调度顺序，特别指出仿真终止边界的处理。",
+      "sections": []
+    },
+    "skills/simpy/references/monitoring.md": {
+      "overview": "说明如何记录资源状态和事件轨迹，区分时点抽样与按持续时间加权的队列统计。",
+      "sections": []
+    },
+    "skills/simpy/references/process-interaction.md": {
+      "overview": "解释进程如何等待另一个进程或共享事件，以及中断后原目标事件的状态。",
+      "sections": []
+    },
+    "skills/simpy/references/real-time.md": {
+      "overview": "说明如何让仿真时间跟随实际时钟，解释实时环境参数、严格模式及外部输入输出限制。",
+      "sections": []
+    },
+    "skills/simpy/references/resources.md": {
+      "overview": "对照普通、优先级、抢占式资源与容器模型，说明资源请求等待和释放的事件语义。",
+      "sections": []
+    },
+    "skills/simpy/references/simulation-methodology.md": {
+      "overview": "说明如何区分终止型和稳态仿真，选择随机流、热身期和独立重复来估计不确定性。",
+      "sections": []
+    },
+    "skills/simpy/references/sources.md": {
+      "overview": "记录以 SimPy 4.1.2 发行源码和运行结果核对的行为，包括同刻事件调度、回调与终止边界。",
+      "sections": []
+    },
+    "skills/simpy/scripts/_common.py": {
+      "overview": "为仿真脚本提供严格 JSON 读写、数据范围校验和统计辅助函数，统一处理本地输出。",
+      "sections": []
+    },
+    "skills/simpy/scripts/basic_simulation_template.py": {
+      "overview": "用独立随机流模拟有限时段的到达、排队与服务，汇总等待表现并限制事件规模。",
+      "sections": []
+    },
+    "skills/simpy/scripts/bounded_queue_scenario.py": {
+      "overview": "从经过校验的 JSON 配置运行有限时域队列情景，输出情景统计与可选的事件轨迹。",
+      "sections": []
+    },
+    "skills/simpy/scripts/event_trace_summary.py": {
+      "overview": "汇总事件轨迹或资源监控记录，分别提取事件计数与队列、资源使用的状态统计。",
+      "sections": []
+    },
+    "skills/simpy/scripts/replication_runner.py": {
+      "overview": "执行多次独立的有界仿真，并依据各次结果计算均值的 Student t 置信区间。",
+      "sections": []
+    },
+    "skills/simpy/scripts/resource_monitor.py": {
+      "overview": "为资源、容器和多个资源对象记录受限长度的状态观测，并提供确定性的事件追踪。",
+      "sections": []
+    },
+    "skills/simpy/scripts/validate_simulation_config.py": {
+      "overview": "在执行仿真前识别队列或重复试验配置的类型，核查字段、参数和运行边界。",
+      "sections": []
+    },
+    "skills/stable-baselines3/SKILL.md": {
+      "overview": "在 Gymnasium 环境上训练和评估单智能体强化学习策略，记录回报、检查点与归一化状态。",
+      "sections": []
+    },
+    "skills/statistical-analysis/SKILL.md": {
+      "overview": "根据研究设计选择检验或回归方法，检查假设并报告效应量、区间估计及检验结果。",
+      "sections": []
+    },
+    "skills/statistical-analysis/references/assumptions_and_diagnostics.md": {
+      "overview": "解释独立性、分布形状和方差齐性等统计假设，以及如何结合研究设计与诊断图检查它们。",
+      "sections": []
+    },
+    "skills/statistical-analysis/references/bayesian_statistics.md": {
+      "overview": "用组间比较与相关性示例说明先验、可信区间、实际等效性及层次模型的解释。",
+      "sections": []
+    },
+    "skills/statistical-analysis/references/effect_sizes_and_power.md": {
+      "overview": "按均值比较、方差分析和相关分析说明效应量表示，并关联功效与研究规划。",
+      "sections": []
+    },
+    "skills/statistical-analysis/references/reporting_standards.md": {
+      "overview": "列出预注册、样本说明、估计量和不确定度的报告要点，并提供数值表述示例。",
+      "sections": []
+    },
+    "skills/statistical-analysis/references/test_selection_guide.md": {
+      "overview": "从目标效应、观察单位和依赖结构出发，梳理组间比较、变量关系与一致性问题的模型选择。",
+      "sections": []
+    },
+    "skills/statistical-analysis/scripts/assumption_checks.py": {
+      "overview": "生成正态性、方差、线性和异常值的描述性诊断，并支持分组检查和可视化。",
+      "sections": []
+    },
+    "skills/statistical-power/SKILL.md": {
+      "overview": "这项技能解释如何在研究设计阶段估计样本量和统计功效。每个估计都依赖明确的效应大小、设计假设与计划使用的检验。",
+      "sections": [
+        {
+          "title": "说明效应大小的依据",
+          "lineRange": [
+            57,
+            67
+          ],
+          "explanation": "作者优先考虑足以改变科学判断的最小效应，也讨论了小型先导研究估计的不确定性。将一组合理效应分别代入，可以观察样本量对这个假设有多敏感。",
+          "tourOrder": 4
+        },
+        {
+          "title": "解读模拟功效",
+          "lineRange": [
+            108,
+            129
+          ],
+          "explanation": "模拟按假设生成数据，再用计划采用的模型做检验，并以重复试验中拒绝原假设的比例估计功效。报告中的蒙特卡洛区间衡量重复次数有限造成的误差，效应及模型假设的不确定性需要另行评估。",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "skills/statistical-power/references/closed_form_recipes.md": {
+      "overview": "按检验设计列出功效公式、参数约定及其统计库实现，涵盖均值、比例与方差分析。",
+      "sections": []
+    },
+    "skills/statistical-power/references/effect_sizes.md": {
+      "overview": "讨论如何从有意义的最小效应或既往证据选择效应量，并用敏感性分析检验假设。",
+      "sections": []
+    },
+    "skills/statistical-power/references/simulation_based_power.md": {
+      "overview": "说明如何在指定的数据生成和分析模型下模拟检验功效，并估计蒙特卡洛误差。",
+      "sections": []
+    },
+    "skills/statistical-power/scripts/power.py": {
+      "overview": "为常见检验提供统一的解析计算接口，可求功效、所需样本量或最小可检测效应。",
+      "sections": []
+    },
+    "skills/statistical-power/scripts/simulate_power.py": {
+      "overview": "反复生成数据并运行指定检验，从拒绝比例及其区间估计功效，或据此搜索样本量。",
+      "sections": []
+    },
+    "skills/statsmodels/SKILL.md": {
+      "overview": "对观测数据拟合线性、广义线性、混合效应或时间序列模型，估计系数、边际效应及预测区间。",
+      "sections": []
+    },
+    "skills/statsmodels/references/discrete_choice.md": {
+      "overview": "比较二元、多类别、计数与有序响应模型，并说明离散选择结果的解释方式。",
+      "sections": []
+    },
+    "skills/statsmodels/references/glm.md": {
+      "overview": "根据响应分布与链接函数选择广义线性模型，并介绍二项和泊松模型等常见情形。",
+      "sections": []
+    },
+    "skills/statsmodels/references/linear_models.md": {
+      "overview": "根据误差方差和相关结构比较普通、加权与广义最小二乘，并涵盖分位数回归。",
+      "sections": []
+    },
+    "skills/statsmodels/references/model_selection.md": {
+      "overview": "介绍公式接口，并比较信息准则、嵌套模型似然比检验和交叉验证的适用条件。",
+      "sections": []
+    },
+    "skills/statsmodels/references/modeling_capabilities.md": {
+      "overview": "概览 statsmodels 的线性、广义线性、离散响应和时间序列等建模能力。",
+      "sections": []
+    },
+    "skills/statsmodels/references/quick_start_guide.md": {
+      "overview": "用四个合成示例演示预测区间、边际效应、时序验证和带暴露量的泊松模型。",
+      "sections": []
+    },
+    "skills/statsmodels/references/review.md": {
+      "overview": "记录 statsmodels 0.15.0 的接口来源、执行过的统计示例及其验证范围。",
+      "sections": []
+    },
+    "skills/statsmodels/references/stats_diagnostics.md": {
+      "overview": "按诊断问题组织残差、自相关、异方差和正态性检验，并说明其统计含义。",
+      "sections": []
+    },
+    "skills/statsmodels/references/time_series.md": {
+      "overview": "比较自回归、ARIMA、状态空间及向量自回归等模型，说明时间序列分析的适用场景。",
+      "sections": []
+    },
+    "skills/sympy/SKILL.md": {
+      "overview": "在指定符号假设下求解代数、微积分和线性代数问题，给出精确表达式或便于计算的形式。",
+      "sections": []
+    },
+    "skills/sympy/references/advanced-topics.md": {
+      "overview": "展示 SymPy 在几何、数论、组合、集合逻辑和特殊函数中的符号运算示例。",
+      "sections": []
+    },
+    "skills/sympy/references/code-generation-printing.md": {
+      "overview": "说明如何把符号表达式转换为数值函数、可编译代码及不同格式的数学表示。",
+      "sections": []
+    },
+    "skills/sympy/references/core-capabilities.md": {
+      "overview": "通过连续示例讲解符号创建、精确替换与化简，再延伸到微积分和方程求解。",
+      "sections": []
+    },
+    "skills/sympy/references/core_capabilities.md": {
+      "overview": "按主题提供 SymPy 常用功能速查，汇集微积分、方程、矩阵与线性代数的用例。",
+      "sections": []
+    },
+    "skills/sympy/references/matrices-linear-algebra.md": {
+      "overview": "展示如何构造符号矩阵并检查形状与性质，进而进行精确线性代数计算。",
+      "sections": []
+    },
+    "skills/sympy/references/physics-mechanics.md": {
+      "overview": "用参考系、向量、点和运动学关系说明 SymPy 中力学模型的符号表示。",
+      "sections": []
+    },
+    "skills/sympy/references/review.md": {
+      "overview": "记录 SymPy 示例已验证的版本环境、实际运行暴露的适用限制及对应的官方资料。",
+      "sections": []
+    },
+    "skills/tellurium/SKILL.md": {
+      "overview": "读取 SBML 或 Antimony 表示的生化动力学模型，计算浓度随时间的变化并保存可重放的模拟记录。",
+      "sections": []
+    },
+    "skills/tiledbvcf/SKILL.md": {
+      "overview": "将已有样本的 VCF 或 BCF 变异记录存入可增量更新的队列，按区域和样本提取记录及统计量。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/SKILL.md": {
+      "overview": "利用 TimesFM 对规则间隔的时间序列进行零样本预测，输出分位数并用留出的时间段评估误差。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/anomaly-detection/detect_anomalies.py": {
+      "overview": "用合成序列比较历史区间内的标准分数与未来观测超出预测带的情况，并绘出演示结果。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/covariates-forecasting/demo_covariates.py": {
+      "overview": "生成合成零售销量及协变量，展示 TimesFM 2.5 外生回归在不同配置下的输入要求。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/README.md": {
+      "overview": "解释温度形状示例的用途，并说明附带序列缺少可核对的原始采集及修订记录。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/generate_animation_data.py": {
+      "overview": "对接连推进的预测起点，只使用每个起点之前的数据生成预测，供动画逐帧展示。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/generate_gif.py": {
+      "overview": "将不同预测起点的结果绘成连续帧，生成展示预测随时间更新的 GIF。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/generate_html.py": {
+      "overview": "把连续预测的数据嵌入 HTML 文件，生成可在浏览器中查看的预测演变展示。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/run_example.sh": {
+      "overview": "按顺序运行温度示例的预测和图形生成步骤，并将结果写入明确指定的目录。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/run_forecast.py": {
+      "overview": "对随附的温度形状序列生成演示预测，并注明这些输入值的观测来源尚未得到核实。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/temperature_anomaly.csv": {
+      "overview": "提供按月排列的温度距平数值，仅用于展示预测接口和时间轴，原始数据来源未核实。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/examples/global-temperature/visualize_forecast.py": {
+      "overview": "将示例预测与温度形状的历史记录绘在同一时间轴上，方便比较预测区间与走势。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/api_reference.md": {
+      "overview": "记录软件包 3.0.2 中 TimesFM 2.5 模型的加载、编译、预测和外生回归接口。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/data_preparation.md": {
+      "overview": "说明如何组织等间隔时间序列、处理缺失和变换，并保持预测起点及协变量的时间对齐。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/examples_and_validation.md": {
+      "overview": "记录用小型模型与受控解码器核验预测接口、日期、缺失值及分位输出的范围。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/output_and_config.md": {
+      "overview": "解释 TimesFM 2.5 点预测与分位预测的数组形状、通道含义及回溯预测配置。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/performance_tuning.md": {
+      "overview": "说明如何按实际上下文长度、预测期和批量大小测量计算成本并调整资源配置。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/system_requirements.md": {
+      "overview": "汇总设备、内存、存储、依赖与模型缓存的检查项，用于判断当前后端可承载的工作量。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/timesfm3.md": {
+      "overview": "说明 TimesFM 3.0 的预测输出布局、多变量目标与协变量接口，以及 PyTorch 和 MLX 后端差异。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/references/workflows.md": {
+      "overview": "说明如何在未来观测留出的条件下比较单序列或多序列预测，并使用滚动起点评估。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/scripts/check_system.py": {
+      "overview": "检查内存、显卡、磁盘、Python 及软件包状态，给出与当前设备相符的批量大小建议。",
+      "sections": []
+    },
+    "skills/timesfm-forecasting/scripts/forecast_csv.py": {
+      "overview": "校验 CSV 的时间网格并准备历史序列，调用 TimesFM 2.5 预测，再检查并输出点值和分位数。",
+      "sections": []
+    },
+    "skills/torch-geometric/SKILL.md": {
+      "overview": "将节点、边及其特征组织成图数据，用消息传递模型完成节点、连接或整图预测。",
+      "sections": []
+    },
+    "skills/torchdrug/SKILL.md": {
+      "overview": "用 TorchDrug 将分子结构表示为图，在给定数据集上训练分子性质预测模型并评估其表现。",
+      "sections": []
+    },
+    "skills/transformers/SKILL.md": {
+      "overview": "加载预训练模型及对应的输入处理器，在文本、视觉、音频或多模态任务上执行推理与微调。",
+      "sections": []
+    },
+    "skills/treatment-plans/SKILL.md": {
+      "overview": "把授权临床人员已核实的治疗决定整理为有来源记录的计划草案，检查字段、目标和交接信息是否齐全。",
+      "sections": []
+    },
+    "skills/umap-learn/SKILL.md": {
+      "overview": "将高维特征压缩成低维嵌入，以探索样本的局部邻域结构，也支持由标签引导的降维。",
+      "sections": []
+    },
+    "skills/umap-learn/references/api_reference.md": {
+      "overview": "按邻居数量、距离度量、优化及监督输入整理 UMAP 参数，说明不同设置影响的嵌入行为。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/SKILL.md": {
+      "overview": "为测量模型保留物理单位、传播输入不确定度，并通过贡献预算和量级检查解释输出。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/domain-conversions.md": {
+      "overview": "通过光谱、能量和浓度等例子说明单位换算何时需要物理背景及附加条件。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/gum-methodology.md": {
+      "overview": "介绍 GUM 中 A 类与 B 类评定、合成标准不确定度、自由度和包含因子的含义。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/pint-recipes.md": {
+      "overview": "示范 Pint 单位注册表、带偏置及对数的单位、换算上下文与 NumPy 数据的配合。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/plausibility-scales.md": {
+      "overview": "以特征长度、无量纲群和物理量级范围解释如何发现量纲正确但数值失真的结果。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/reporting-rules.md": {
+      "overview": "说明如何先舍入不确定度再对齐测量值位数，并标明标准差、标准误或置信区间。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/review.md": {
+      "overview": "记录对 Pint 换算和 uncertainties 相关变量等接口的源码核查、本地运行与版本范围。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/references/uncertainties-recipes.md": {
+      "overview": "用相关输入和协方差矩阵示范 uncertainties 如何保留变量关联并传播测量不确定度。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/_common.py": {
+      "overview": "为单位与不确定度工具共享数值输入、分布类型和自由度等参数的校验逻辑。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/audit_units.py": {
+      "overview": "扫描 Python 源码中隐蔽的单位与不确定度用法，输出带位置和解释的审查结果。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/check_plausibility.py": {
+      "overview": "将给定物理量与无量纲群、特征尺度或经验量级区间比较，并解释偏差幅度。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/convert_units.py": {
+      "overview": "在指定物理上下文中换算量值与单位，并在适用时随换算传播输入不确定度。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/format_result.py": {
+      "overview": "按测量不确定度确定有效位数，并生成包含单位、舍入值及不确定度说明的结果。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/propagate_uncertainty.py": {
+      "overview": "分别用一阶传播和蒙特卡洛抽样评估测量模型的不确定度，并比较两种估计。",
+      "sections": []
+    },
+    "skills/uncertainty-and-units/scripts/uncertainty_budget.py": {
+      "overview": "把不确定度分量及其敏感系数整理成 GUM 预算表，量化各项对总量的贡献。",
+      "sections": []
+    },
+    "skills/usfiscaldata/SKILL.md": {
+      "overview": "按数据表、字段和日期检索美国财政部的债务、收支或证券记录，整理成保留单位和来源的表格。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/api-basics.md": {
+      "overview": "解释美国财政数据接口的版本、地址和字段类型，并指出应在哪里核实当前数据表路径。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/datasets-debt.md": {
+      "overview": "梳理美国债务余额、历史未偿债务、债务明细与应收款数据集及其统计口径。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/datasets-fiscal.md": {
+      "overview": "说明美国财政部日结单与月结单的各类表格、常用字段和报告频率。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/datasets-interest-rates.md": {
+      "overview": "区分国债平均利率、财政部报告汇率与通胀挂钩或浮息证券的参考指标。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/datasets-securities.md": {
+      "overview": "列出国债拍卖、即将拍卖、回购与储蓄债券等数据集，说明各表覆盖的证券事件。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/examples.md": {
+      "overview": "用国债追踪、报告汇率和证券拍卖等实例说明如何把财政部原始记录整理为分析表。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/parameters.md": {
+      "overview": "解释字段选择、筛选、排序与分页参数，并提示省略字段可能触发自动汇总。",
+      "sections": []
+    },
+    "skills/usfiscaldata/references/response-format.md": {
+      "overview": "解析财政数据响应中的记录、元数据、分页链接及状态码，便于判断返回结果是否完整。",
+      "sections": []
+    },
+    "skills/vaex/SKILL.md": {
+      "overview": "通过延迟表达式和流式聚合处理大于内存的列式数据，生成虚拟特征、分组统计和分箱图。",
+      "sections": []
+    },
+    "skills/vaex/references/core_dataframes.md": {
+      "overview": "说明 Vaex 数据框如何从文件或内存构建，以及惰性表达式与已物化数组的区别。",
+      "sections": []
+    },
+    "skills/vaex/references/data_processing.md": {
+      "overview": "介绍筛选、缺失值、虚拟列、分组与分箱统计，说明重复键和筛选条件对连接的影响。",
+      "sections": []
+    },
+    "skills/vaex/references/io_operations.md": {
+      "overview": "对照本地格式读写、分块转换、状态持久化和远程访问，说明数据与状态的存储方式。",
+      "sections": []
+    },
+    "skills/vaex/references/machine_learning.md": {
+      "overview": "说明如何在训练集拟合变换、迁移模型状态，并使用聚类或提升模型处理新数据。",
+      "sections": []
+    },
+    "skills/vaex/references/performance.md": {
+      "overview": "说明如何合并独立归约、控制物化范围并测量缓存开销，以评估 Vaex 的内存和性能。",
+      "sections": []
+    },
+    "skills/vaex/references/review.md": {
+      "overview": "记录 Vaex 及其扩展的发行版本、实测数值与绘图行为，并注明仅据源码核对的功能。",
+      "sections": []
+    },
+    "skills/vaex/references/visualization.md": {
+      "overview": "说明如何将大表聚合为有界网格再绘图，并核对坐标方向、分箱范围与标签。",
+      "sections": []
+    },
+    "skills/venue-templates/SKILL.md": {
+      "overview": "按照指定期刊、会议或资助项目当期的要求选择模板、编排稿件，并检查排版后的 PDF。",
+      "sections": []
+    },
+    "skills/waypoint-bio/SKILL.md": {
+      "overview": "利用 Waypoint 模型把微生物组分类单元丰度表转换为样本嵌入，并评估这些表示在预测任务中的表现。",
+      "sections": []
+    },
+    "skills/what-if-oracle/SKILL.md": {
+      "overview": "针对一项科研决策比较多种假设情景，记录后果、备选行动及需要改变计划的触发条件。",
+      "sections": []
+    },
+    "skills/zarr-python/SKILL.md": {
+      "overview": "将多维科学数组按块存储，依据实际访问模式规划分块、压缩和后端，并支持局部读取。",
+      "sections": []
+    },
+    "skills/zarr-python/references/api_reference.md": {
+      "overview": "汇总 Zarr 3.4 的数组选择、存储和编解码接口，并说明相关错误及协调责任。",
+      "sections": []
+    },
+    "skills/zarr-python/references/chunking_and_compression.md": {
+      "overview": "说明怎样按访问方式选择分块、分片和压缩编码，以及怎样用小数组检查读写。",
+      "sections": []
+    },
+    "skills/zarr-python/references/integration.md": {
+      "overview": "介绍 Zarr 与 NumPy、Dask、Xarray 的协作，解释并发写入、缺失值和元数据整合。",
+      "sections": []
+    },
+    "skills/zarr-python/references/performance_and_patterns.md": {
+      "overview": "比较存储占用、时序追加及有限的 HDF5 转换，并说明怎样检查缺失数据块。",
+      "sections": []
+    },
+    "skills/zarr-python/references/review.md": {
+      "overview": "记录 Zarr 3.4 本地读写、索引、分片和迁移示例的验证范围及远程后端的核查方式。",
+      "sections": []
+    },
+    "skills/zarr-python/references/storage_backends.md": {
+      "overview": "比较本地目录、内存、ZIP 归档和对象存储后端，并说明不同后端的访问条件。",
+      "sections": []
+    },
+    "skills/zarr-python/references/v3_migration.md": {
+      "overview": "区分 Python 接口升级、存储格式选择与元数据迁移，说明原有数据块的处理范围。",
+      "sections": []
+    },
+    "tests/_contract/__init__.py": {
+      "overview": "统一导出结构校验、命令行测试和共享示意图生成器测试，使各技能套件复用同一套接口。",
+      "sections": []
+    },
+    "tests/_contract/cli.py": {
+      "overview": "为技能命令行脚本和示例创建可复用的测试用例，使用独立进程核对脚本能否启动并返回预期结果。",
+      "sections": []
+    },
+    "tests/_contract/schematic.py": {
+      "overview": "集中测试多个技能共享的示意图生成代码，检查副本一致性、评阅结果解析和失败处理。",
+      "sections": []
+    },
+    "tests/_contract/structure.py": {
+      "overview": "通过解析文件和 Python 语法树检查技能目录、元数据、相对链接及随包脚本的结构约定。",
+      "sections": []
+    },
+    "tests/_meta/schemas/Apache-2.0.txt": {
+      "overview": "随本地保存的 Agent Plugins 清单模式分发 Apache 2.0 许可全文。",
+      "sections": []
+    },
+    "tests/_meta/schemas/plugin-1.0.0.schema.json": {
+      "overview": "保存 Agent Plugins 1.0.0 的 JSON Schema，让测试能在离线环境验证根目录的插件清单。",
+      "sections": []
+    },
+    "tests/_meta/test_console_output.py": {
+      "overview": "静态检查技能脚本的打印和日志字面量，发现旧版 Windows 控制台编码无法表示的字符。",
+      "sections": []
+    },
+    "tests/_meta/test_personal_paths.py": {
+      "overview": "通过临时文档测试路径检查器能否区分机器专属路径、网址、服务账号和占位符。",
+      "sections": []
+    },
+    "tests/_meta/test_repo_contract.py": {
+      "overview": "核对脚本技能的测试覆盖、结构规则和共享文件一致性，并检查插件清单格式与集合版本。",
+      "sections": []
+    },
+    "tests/_meta/test_runner.py": {
+      "overview": "验证隔离测试环境只引用所属套件内的构建配置，并逐项确认已声明的配置路径有效。",
+      "sections": []
+    },
+    "tests/aeon/test_examples.py": {
+      "overview": "用离线短序列验证分类回归、预测步长、相似度得分、异常检测和分段边界等行为。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/ap_between_day.csv": {
+      "overview": "提供多个浓度水平和多日的重复测量，用于核对组内重复性与组间变异的分解。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/ap_no_group.csv": {
+      "overview": "提供在同一浓度下未标注组别的重复测量，用于验证仅能估算重复性时的报告。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/ap_thin_design.csv": {
+      "overview": "提供少量且分布不均的浓度重复测量，用于检验设计不足时能否被明确标记。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/ap_zero_level.csv": {
+      "overview": "在标称浓度中包含零值，用于检验相对回收率或以标称值为分母的指标如何处理。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/bad_columns.csv": {
+      "overview": "使用与默认输入约定不同的浓度和信号列名，检验缺少所需字段时的输入诊断。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/blanks.csv": {
+      "overview": "收集围绕零点波动的空白响应，供检验由空白标准差估算检测限的计算。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/calibration_curved.csv": {
+      "overview": "提供存在系统性弯曲的校准响应，用于验证残差和失拟诊断能否识别偏离线性。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/calibration_good.csv": {
+      "overview": "以 CSV 存放多浓度水平的近线性重复测量，用于验证校准拟合和线性诊断。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/calibration_good.json": {
+      "overview": "将近线性校准样本保存为 JSON 记录数组，用于核对结构化输入与表格输入的一致性。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/calibration_good.tsv": {
+      "overview": "用制表符保存同组校准水平和重复响应，用于检查 TSV 解析和拟合结果。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/calibration_nonnumeric.csv": {
+      "overview": "在响应列中置入非数值条目，验证校准工具能否报告错误输入。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/calibration_three_levels.csv": {
+      "overview": "仅列三个校准水平的重复测量，用于测试水平数量不足时的设计提示。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/lowrange_calibration.csv": {
+      "overview": "记录低浓度区间的重复校准响应，用于验证基于斜率和响应离散程度的范围下限估算。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/m10_isr.csv": {
+      "overview": "将实际样本的原始与复测结果配对，用于核对 ICH M10 下不同测定类型的复测判据。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/m10_run_bad_type.csv": {
+      "overview": "在批次记录中使用未识别的校准点类型，检验输入错误能否被明确指出。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/m10_run_high_qc_fails.csv": {
+      "overview": "提供含高浓度质控失败的批次记录，检验工具能否逐个水平评估质控结果。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/m10_run_lba_anchor.csv": {
+      "overview": "将锚点与定量范围边界同时列入配体结合测定的校准数据，用于核对锚点的处理。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/m10_total_error.csv": {
+      "overview": "提供各质控水平的准确度和精密度百分数，用于核算配体结合测定的总误差。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/ql_confirmation.csv": {
+      "overview": "提供拟定定量限附近的重复实测值，供检验定量限确认时的偏倚与精密度。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/transfer_paired.csv": {
+      "overview": "将两种分析方法对同一样本的结果成对列出，供核对方法转移中的偏倚与一致性。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/fixtures/transfer_two_pairs.csv": {
+      "overview": "仅提供两对方法比较结果，用于检验样本量不足时能否给出明确诊断。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/test_refresh_regressions.py": {
+      "overview": "用针对规范条文的回归测试核查校准点与质控计数、分组精密度和定量限确认。",
+      "sections": []
+    },
+    "tests/analytical-method-validation/test_scripts.py": {
+      "overview": "通过已知分布、回归和方法比较案例检验统计实现，并核对各验证脚本对异常输入的响应。",
+      "sections": []
+    },
+    "tests/anndata/test_api_contracts.py": {
+      "overview": "用小型矩阵检验 AnnData 的轴与表达层、磁盘读写、拼接及注释对齐能否保持预期语义。",
+      "sections": []
+    },
+    "tests/astropy/test_workflows.py": {
+      "overview": "以离线合成观测检验单位等效、坐标转换、星表匹配和天文时间等接口的数值表现。",
+      "sections": []
+    },
+    "tests/bids/test_scripts.py": {
+      "overview": "在临时目录中检验模式和扩展提案更新、网络异常处理及仓库所附 BIDS 参考文件。",
+      "sections": []
+    },
+    "tests/bids/test_workflows.py": {
+      "overview": "借助真实库验证 BIDS 元数据继承、衍生数据与缓存行为，并检查转换映射的目标引用。",
+      "sections": []
+    },
+    "tests/cellxgene-census/test_workflows.py": {
+      "overview": "用本地小型 SOMA 数据集检验查询筛选、重复基因名、矩阵方向及未测基因的识别。",
+      "sections": []
+    },
+    "tests/cirq/test_examples.py": {
+      "overview": "执行本地量子电路示例，通过已知数值性质核对模拟、噪声通道与等效线路变换。",
+      "sections": []
+    },
+    "tests/citation-management/test_api_contracts.py": {
+      "overview": "以固定服务响应核验书目标识识别、元数据检索、DOI 验证及搜索接口的行为。",
+      "sections": []
+    },
+    "tests/citation-management/test_scripts.py": {
+      "overview": "验证 BibTeX 条目的解析、修复、去重、排序和渲染，并检查页码、引用键与最终校验结果。",
+      "sections": []
+    },
+    "tests/conftest.py": {
+      "overview": "按文件位置注册共享测试模块，并阻止 pytest 在同一会话收集多个技能目录，以免同名模块相互遮蔽。",
+      "sections": []
+    },
+    "tests/dask/test_recipes.py": {
+      "overview": "将 Dask 分块组装、跨块滤波、矩阵分解和文件往返结果与独立数值参照比较。",
+      "sections": []
+    },
+    "tests/datalad/test_workflows.py": {
+      "overview": "在本地数据集中验证内容取得与释放、计算记录重放及 RIA 发布后的取回行为。",
+      "sections": []
+    },
+    "tests/exploratory-data-analysis/test_scripts.py": {
+      "overview": "用离线合成样本验证表格、结构化数组、序列及图像检查器的边界和报告输出。",
+      "sections": []
+    },
+    "tests/exploratory-data-analysis/test_static.py": {
+      "overview": "静态核对探索分析脚本的安全约束，并验证无需额外依赖也能查看工具帮助。",
+      "sections": []
+    },
+    "tests/flowio/test_api_behavior.py": {
+      "overview": "用小型 FCS 样例核对整数解码与缩放差异、多数据集读取及写回后的元数据含义。",
+      "sections": []
+    },
+    "tests/flowio/test_scripts.py": {
+      "overview": "检查 FCS 清点助手的参数验证、通道类别、有限值统计与多数据集遍历。",
+      "sections": []
+    },
+    "tests/fluidsim/fixtures/analytical_smoke.py": {
+      "overview": "以小型串行流体算例对照解析衰减解，并检验保存、诊断汇总与重启后状态。",
+      "sections": []
+    },
+    "tests/fluidsim/test_regressions.py": {
+      "overview": "针对实际 FluidSim 文件格式回归测试计划、标量记录、HDF5 状态和已发布接口。",
+      "sections": []
+    },
+    "tests/fluidsim/test_scripts.py": {
+      "overview": "用合成配置和输出验证规划与资源检查、模拟结果汇总及重启兼容性判断。",
+      "sections": []
+    },
+    "tests/fluidsim/test_static.py": {
+      "overview": "静态核对 FluidSim 脚本的运行限制、技能打包布局与文档约定。",
+      "sections": []
+    },
+    "tests/geopandas/test_scripts.py": {
+      "overview": "用合成本地几何数据测试坐标参考系、文件导出与空间连接，并核对固定依赖版本的行为。",
+      "sections": []
+    },
+    "tests/geopandas/test_static.py": {
+      "overview": "静态检查 GeoPandas 指南链接、依赖版本、延迟导入和本地读写边界。",
+      "sections": []
+    },
+    "tests/get-available-resources/fixtures/resource_cases.json": {
+      "overview": "提供 Linux 资源配额、调度器、不同操作系统及多种显卡的模拟探测结果，供跨平台解析测试使用。",
+      "sections": []
+    },
+    "tests/get-available-resources/test_scripts.py": {
+      "overview": "在合成资源快照上验证容器限额、调度器解析、快照比较及工作进程与内存规划。",
+      "sections": []
+    },
+    "tests/gtars/test_scripts.py": {
+      "overview": "使用合成输入核验 BED 检查、覆盖与重叠计划、标记器清单和本地摘要检查的输出。",
+      "sections": []
+    },
+    "tests/gtars/test_static.py": {
+      "overview": "静态检查 Gtars 助手的语法树，核验本地数据工具的权限和执行范围。",
+      "sections": []
+    },
+    "tests/gtars/test_upstream.py": {
+      "overview": "在固定的 Gtars 包上复核半开区间重叠、区间排序、标记编号和参考摘要的行为。",
+      "sections": []
+    },
+    "tests/histolab/test_recipes.py": {
+      "overview": "用本地小图检验切片坐标、掩膜网格、区域边界、滤镜返回类型和染色归一化。",
+      "sections": []
+    },
+    "tests/imaging-data-commons/test_check_version.py": {
+      "overview": "验证影像索引版本比较、最低版本提示和远程检查失败时的行为，并检查脚本只给出安装建议。",
+      "sections": []
+    },
+    "tests/latex-posters/test_scripts.py": {
+      "overview": "检验海报 PDF 检查脚本的行为、模板资源的完整性和模板的实际编译结果。",
+      "sections": []
+    },
+    "tests/liteparse/test_runtime.py": {
+      "overview": "以真实小文档和本地 OCR 服务替身验证解析、页面截图、批处理及接口错误处理。",
+      "sections": []
+    },
+    "tests/liteparse/test_scripts.py": {
+      "overview": "用解析器替身检查目录发现、扩展名筛选、文档结果序列化及单文件失败处理。",
+      "sections": []
+    },
+    "tests/marine-carbonate-chemistry/test_scripts.py": {
+      "overview": "用碳物种平衡、不同输入对和独立差分检验海水碳酸盐求解与误差传播。",
+      "sections": []
+    },
+    "tests/markitdown/test_current_api.py": {
+      "overview": "用离线样例检查文档、二进制流和表格的转换结果，并核对外部提供方的调用约定。",
+      "sections": []
+    },
+    "tests/markitdown/test_scripts.py": {
+      "overview": "检查文档批转换的扩展名筛选、输出路径、原子写入和论文元数据推断。",
+      "sections": []
+    },
+    "tests/matplotlib/test_scripts.py": {
+      "overview": "用合成数据核对绘图模板、样式预设及其文件保存行为，并检查组合图输出。",
+      "sections": []
+    },
+    "tests/networkx/test_examples.py": {
+      "overview": "在小型合成图上验证加权路径长度、多重边键、反向视图和中心性方向等示例。",
+      "sections": []
+    },
+    "tests/neurokit2/test_scripts.py": {
+      "overview": "检查生理信号清单和输入边界，并在固定 NeuroKit2 版本下运行合成信号分析的基础测试。",
+      "sections": []
+    },
+    "tests/nmrglue/fixtures/README.md": {
+      "overview": "记录 NMRPipe 时域测试样本的上游版本、校验和与构造背景，供核对二进制兼容性。",
+      "sections": []
+    },
+    "tests/nmrglue/fixtures/nmrglue-LICENSE.txt": {
+      "overview": "保留上游 nmrglue 的版权和 BSD 三条款许可，说明随附测试样本的再分发条件。",
+      "sections": []
+    },
+    "tests/nmrglue/test_scripts.py": {
+      "overview": "用已知信号检验谱轴方向、相位、峰面积及 NMRPipe 读取，并核对输出的来源记录。",
+      "sections": []
+    },
+    "tests/nwb-conversion/test_scripts.py": {
+      "overview": "通过真实 TIFF、位置表和 NWB 往返测试核对像素、时间与元数据，并验证时钟漂移诊断。",
+      "sections": []
+    },
+    "tests/omero-integration/test_scripts.py": {
+      "overview": "用模拟 OMERO 连接核对会话管理、分页、标注脱敏、感兴趣区域和传输范围。",
+      "sections": []
+    },
+    "tests/openpiv/test_scripts.py": {
+      "overview": "用合成粒子图像及解析流场核对位移恢复、网格间距、速度统计与插值标志。",
+      "sections": []
+    },
+    "tests/optimize-for-gpu/test_documented_algorithms.py": {
+      "overview": "在 CPU 上检验 GPU 示例的位集填充及异步缓冲区生命周期，覆盖短读与回调失败等边界。",
+      "sections": []
+    },
+    "tests/pennylane/test_workflows.py": {
+      "overview": "运行文档中的 PennyLane 量子电路，独立核对梯度、测量结果、线路变换和优化目标。",
+      "sections": []
+    },
+    "tests/polars/test_recipes.py": {
+      "overview": "用本地表格验证 CSV 标识符保真、非法数值、重复表头与空值等 Polars 读写约定。",
+      "sections": []
+    },
+    "tests/pptx-posters/synthetic_posters.py": {
+      "overview": "构造不含研究结论的合成海报清单，用于复用素材、画布和审批字段的测试输入。",
+      "sections": []
+    },
+    "tests/pptx-posters/test_generation_smoke.py": {
+      "overview": "在固定依赖版本下生成合成海报，检查布局、图片描述、时间戳和已有文件保护。",
+      "sections": []
+    },
+    "tests/pptx-posters/test_scripts.py": {
+      "overview": "以最小 PPTX 和清单样例核验输入约束、输出文件保护、配色报告与包结构检查。",
+      "sections": []
+    },
+    "tests/pptx-posters/test_static.py": {
+      "overview": "静态核对海报软件版本、模板约束、脚本导入及来源清单，防止文档与实现偏离。",
+      "sections": []
+    },
+    "tests/pybamm/fixtures/chen2020-reference.csv": {
+      "overview": "提供 Chen2020 电池算例的时间、电压和电流基准曲线，供模拟结果做数值回归比较。",
+      "sections": []
+    },
+    "tests/pybamm/fixtures/reference-provenance.json": {
+      "overview": "记录电池基准曲线的模型来源、求解器容差及网格设置，标明其为合成数值参考。",
+      "sections": []
+    },
+    "tests/pybamm/test_scripts.py": {
+      "overview": "这些测试实际调用电池模型，对照参考数据和模型的物理量。它们还检查保存下来的参数是否足以复现一次模拟。",
+      "sections": [
+        {
+          "title": "把曲线与参考数据对照",
+          "lineRange": [
+            25,
+            42
+          ],
+          "explanation": "测试检查求解器和网格变化带来的电压差，并比较参考数据中的电压与电流。它还从输出 CSV 读取放电量和电流符号，核对各阶段的累计容量与总时长。",
+          "tourOrder": 5
+        },
+        {
+          "title": "用参数快照重算",
+          "lineRange": [
+            82,
+            99
+          ],
+          "explanation": "测试读回 JSON 参数并核对正负极的初始浓度是否与求解结果一致。随后使用相同工况重新求解，将两条电压轨迹逐点对照。",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "tests/pycalphad/test_scripts.py": {
+      "overview": "用解析共轭线和杠杆规则验证平衡相分数与吉布斯能，并核对单相极限及无效输入。",
+      "sections": []
+    },
+    "tests/pydicom/test_current_api.py": {
+      "overview": "用合成 DICOM 回归测试像素符号、无损解码、灰阶变换顺序及嵌套标识符处理。",
+      "sections": []
+    },
+    "tests/pydicom/test_scripts.py": {
+      "overview": "用本地合成影像核对目录盘点、帧渲染、假名化、审计与编解码能力报告。",
+      "sections": []
+    },
+    "tests/pydicom/test_static.py": {
+      "overview": "静态核对 DICOM 技能中的隐私约束、参考来源、脚本安全和打包布局。",
+      "sections": []
+    },
+    "tests/pymatgen/test_current_workflows.py": {
+      "overview": "核对材料结构格式往返后的几何信息，并以离线响应测试 Materials Project 查询兼容性。",
+      "sections": []
+    },
+    "tests/pymatgen/test_scripts.py": {
+      "overview": "在固定版本的材料科学依赖下执行合成样本测试，并检验缺少可选依赖时的帮助输出。",
+      "sections": []
+    },
+    "tests/pymatgen/test_static.py": {
+      "overview": "静态核对材料工具的本地文件约束、凭证访问范围、软件版本与文档链接。",
+      "sections": []
+    },
+    "tests/pymc/test_scripts.py": {
+      "overview": "用合成后验检验采样诊断、模型可比性、留一法可靠性及模型平均结果。",
+      "sections": []
+    },
+    "tests/pymc/test_templates.py": {
+      "overview": "运行 PyMC 模板，验证新组预测包含组间与残差变异，并核对训练缩放及缺失值处理。",
+      "sections": []
+    },
+    "tests/pymoo/test_api_contracts.py": {
+      "overview": "在原生 Pymoo 上测试无可行解、等式容差、不等式方向与回调行为的数值约定。",
+      "sections": []
+    },
+    "tests/pymoo/test_scripts.py": {
+      "overview": "用基准问题检验单目标和多目标示例的可行性与非支配性，并核对基于偏好的候选解选择。",
+      "sections": []
+    },
+    "tests/qiskit/test_current_contracts.py": {
+      "overview": "以小线路检验寄存器相关性、参数广播、布局下的可观测量和本地 Runtime 原语。",
+      "sections": []
+    },
+    "tests/qiskit/test_scripts.py": {
+      "overview": "验证环境探测报告、采样次数与角度校验、本地原语输出及后端选择逻辑。",
+      "sections": []
+    },
+    "tests/qutip/test_current_contracts.py": {
+      "overview": "用已知量子模型解核对相干衰减、随机轨迹重放、脉冲积分和量子通道转换。",
+      "sections": []
+    },
+    "tests/qutip/test_qutip_graphics.py": {
+      "overview": "在固定绘图依赖下检查相空间图、矩阵图和时间演化期望值图的公开接口。",
+      "sections": []
+    },
+    "tests/qutip/test_qutip_synthetic.py": {
+      "overview": "用二能级衰减与稳态等合成模型检验态维度、物理量、轨迹复现和收敛检查。",
+      "sections": []
+    },
+    "tests/qutip/test_scripts.py": {
+      "overview": "在无需量子计算依赖的环境中检查求解计划、文件边界和可移植结果审查。",
+      "sections": []
+    },
+    "tests/qutip/test_static.py": {
+      "overview": "核对 QuTiP 版本和官方来源，检查旧版接口迁移、文档链接以及脚本的延迟导入。",
+      "sections": []
+    },
+    "tests/relsa-severity-assessment/test_scripts.py": {
+      "overview": "对照 R 实现检查严重度评分、变量方向与参考尺度，并检验候选分区和预测误差。",
+      "sections": []
+    },
+    "tests/run_all.py": {
+      "overview": "运行器把每个技能的测试放进独立进程，还可以用 uv 创建只含该技能所需依赖的测试环境。",
+      "sections": [
+        {
+          "title": "发现套件与读取依赖",
+          "lineRange": [
+            47,
+            74
+          ],
+          "explanation": "发现逻辑从测试目录枚举可选套件并校验显式名称。隔离模式的依赖来自 TOML 清单，读取结果包含每个套件的配置和默认解释器。",
+          "tourOrder": 8
+        },
+        {
+          "title": "构造独立测试环境",
+          "lineRange": [
+            77,
+            96
+          ],
+          "explanation": "运行器将解释器、pytest 和该套件声明的包组装成 uv 命令。套件若声明构建配置，文件必须存在且位于该套件内部。",
+          "tourOrder": 8
+        },
+        {
+          "title": "分进程运行并汇总",
+          "lineRange": [
+            133,
+            178
+          ],
+          "explanation": "全量运行先执行仓库级检查，再逐个启动技能套件。汇总逻辑区分失败与未收集到用例，并返回整体状态。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "tests/scientific-visualization/test_scripts.py": {
+      "overview": "用合成图件检验调色板、元数据、出版配置、制图样式及多格式导出的行为。",
+      "sections": []
+    },
+    "tests/scikit-learn/test_scripts.py": {
+      "overview": "测试混合类型分类流水线和聚类模板，涵盖预处理、簇数选择、算法对比与端到端评估。",
+      "sections": []
+    },
+    "tests/scikit-survival/test_current_api.py": {
+      "overview": "在合成删失数据上验证原生生存模型接口的预测方向、时间尺度和生存概率曲线。",
+      "sections": []
+    },
+    "tests/scikit-survival/test_scripts.py": {
+      "overview": "以合成结局检验生存数据校验、模型训练、评估指标、竞争风险和模型卡输出。",
+      "sections": []
+    },
+    "tests/seaborn/test_plot_contracts.py": {
+      "overview": "在小型数据表上检验图形绘制结果，包括缺口能否保留、均值位置和区间图层的几何。",
+      "sections": []
+    },
+    "tests/shap/test_explainer_contracts.py": {
+      "overview": "用可解析的小型博弈核对 SHAP 贡献的输出单位、聚合维度和对模型输出的重建。",
+      "sections": []
+    },
+    "tests/shap/test_scripts.py": {
+      "overview": "检验表格归因报告的参数边界、目标输出选择、图形导出和失败时的行为。",
+      "sections": []
+    },
+    "tests/simpy/test_scripts.py": {
+      "overview": "以合成情景检验 SimPy 的事件语义、资源监控、队列运行、重复试验与配置校验。",
+      "sections": []
+    },
+    "tests/skill-requirements.toml": {
+      "overview": "按测试套件列出依赖包和可选的解释器、构建设置，并记录当前环境无法安装的依赖及原因。",
+      "sections": []
+    },
+    "tests/statistical-analysis/test_scripts.py": {
+      "overview": "用数值样例和输入边界核对正态性、方差、线性、异常值及回归诊断。",
+      "sections": []
+    },
+    "tests/statistical-power/test_scripts.py": {
+      "overview": "验证解析功效、样本量和最小效应的求解，并检查模拟失败、检验方向及参数边界。",
+      "sections": []
+    },
+    "tests/statsmodels/test_examples.py": {
+      "overview": "运行文档中的确定性例子，验证回归、离散模型、诊断、模型选择和时间序列接口。",
+      "sections": []
+    },
+    "tests/sympy/test_examples.py": {
+      "overview": "以数学回归样例核对符号精度、求解域、分支条件、微分次序与局部数值解。",
+      "sections": []
+    },
+    "tests/timesfm-forecasting/test_current_api.py": {
+      "overview": "以轻量原生模型核查时间网格、缺失策略和预测起点，检验接口行为的可复现性。",
+      "sections": []
+    },
+    "tests/timesfm-forecasting/test_scripts.py": {
+      "overview": "在不加载模型权重的条件下测试系统预检、严格 CSV 解析及分位预测输出约定。",
+      "sections": []
+    },
+    "tests/umap-learn/test_examples.py": {
+      "overview": "在合成样本上核查固定随机种子的训练坐标、监督变换、预计算距离和邻居复用行为。",
+      "sections": []
+    },
+    "tests/uncertainty-and-units/test_regressions.py": {
+      "overview": "回归检验舍入进位、完美相关抵消以及对数和温度换算等容易失真的数值情形。",
+      "sections": []
+    },
+    "tests/uncertainty-and-units/test_scripts.py": {
+      "overview": "用离线合成数据检验不确定度预算、传播、单位转换、代码审查与量级检查。",
+      "sections": []
+    },
+    "tests/vaex/test_recipes.py": {
+      "overview": "运行 Vaex 示例，断言分箱方向、缺失值、连接、模型状态迁移与输出形状符合预期。",
+      "sections": []
+    },
+    "tests/zarr-python/test_examples.py": {
+      "overview": "用小数组实测 Zarr 的索引、缺失块、元数据迁移和只读边界，并核对示例读写结果。",
+      "sections": []
+    }
+  }
+}
